@@ -13,7 +13,16 @@ const MAX_IMAGE_ZOOM = 2.45
 const IMAGE_RATIO = 1.595
 const IMAGE_EDGE_OVERSHOOT = 28
 
+const FLIP_MS = 1100
+
 type ImageView = { zoom: number; x: number; y: number }
+
+function startFlip(lockRef: { current: number }) {
+  const now = performance.now()
+  if (now < lockRef.current) return false
+  lockRef.current = now + FLIP_MS
+  return true
+}
 
 type HoloDocumentCardData = HoloCardData & { back: { large: string } }
 
@@ -45,6 +54,9 @@ export function DocumentIdScreen({ cardImage, holo, onBack }: Props) {
   const [fullHoloFlipped, setFullHoloFlipped] = useState(false)
   const holoTapRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const fullHoloTapRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Taps that land while the card is still turning are ignored, so the animation always plays once, uninterrupted.
+  const holoFlipLockRef = useRef(0)
+  const fullHoloFlipLockRef = useRef(0)
   const touchRef = useRef({ distance: 0, zoom: 1, x: 0, y: 0, panX: 0, panY: 0, pinching: false, moved: false, focalX: 0, focalY: 0, lastTap: 0 })
   const viewRef = useRef<ImageView>({ zoom: 1, x: 0, y: 0 })
   const contentRef = useRef<HTMLDivElement>(null)
@@ -60,11 +72,13 @@ export function DocumentIdScreen({ cardImage, holo, onBack }: Props) {
       clearTimeout(holoTapRef.current)
       holoTapRef.current = null
       setFullHoloFlipped(false)
+      fullHoloFlipLockRef.current = 0
       setIsFullImageOpen(true)
       return
     }
     holoTapRef.current = setTimeout(() => {
       holoTapRef.current = null
+      if (!startFlip(holoFlipLockRef)) return
       setHoloFlipped((flipped) => !flipped)
     }, 350)
   }
@@ -74,6 +88,7 @@ export function DocumentIdScreen({ cardImage, holo, onBack }: Props) {
     if (fullHoloTapRef.current) clearTimeout(fullHoloTapRef.current)
     fullHoloTapRef.current = setTimeout(() => {
       fullHoloTapRef.current = null
+      if (!startFlip(fullHoloFlipLockRef)) return
       setFullHoloFlipped((flipped) => !flipped)
     }, 350)
   }
@@ -181,6 +196,7 @@ export function DocumentIdScreen({ cardImage, holo, onBack }: Props) {
   function closeFullImage() {
     setIsFullImageOpen(false)
     setFullHoloFlipped(false)
+    fullHoloFlipLockRef.current = 0
     applyImageView(1, { x: 0, y: 0 })
     touchRef.current = { ...touchRef.current, moved: false, pinching: false, lastTap: 0 }
   }
