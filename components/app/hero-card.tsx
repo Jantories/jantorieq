@@ -91,6 +91,7 @@ const circleBtn =
 const glassBtn =
   'flex size-11 items-center justify-center rounded-full bg-white/35 text-white transition hover:bg-white/45 active:scale-95'
 
+const DOUBLE_TAP_MS = 350
 const MAX_CARD_ZOOM = 2.45
 
 const EDGE_OVERSHOOT = 28
@@ -227,9 +228,29 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     setExpanded(true)
   }
 
+  const lastTapRef = useRef(0)
+  const flipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => () => {
+    if (flipTimerRef.current) clearTimeout(flipTimerRef.current)
+  }, [])
+
+  // A single tap flips after the double-tap window; a second tap cancels it and expands the front face instead.
   function handleCardTap(e: React.MouseEvent) {
     if ((e.target as HTMLElement).closest('button, input, [contenteditable]')) return
-    flip()
+    const now = Date.now()
+    if (flipTimerRef.current && now - lastTapRef.current < DOUBLE_TAP_MS) {
+      clearTimeout(flipTimerRef.current)
+      flipTimerRef.current = null
+      lastTapRef.current = 0
+      openExpanded()
+      return
+    }
+    lastTapRef.current = now
+    flipTimerRef.current = setTimeout(() => {
+      flipTimerRef.current = null
+      flip()
+    }, DOUBLE_TAP_MS)
   }
 
   function handleExpandedTap(e: React.MouseEvent) {
