@@ -148,7 +148,15 @@ function useFlat(isFlipped: boolean) {
 
 export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: Props) {
   const [flipped, setFlipped] = useState(false)
-  const flip = () => setFlipped((f) => !f)
+  // Taps that land while the card is still turning are ignored, so the animation always plays once, uninterrupted.
+  const flipLockRef = useRef(0)
+  const expandedFlipLockRef = useRef(0)
+  const flip = () => {
+    const now = performance.now()
+    if (now < flipLockRef.current) return
+    flipLockRef.current = now + FLIP_MS
+    setFlipped((f) => !f)
+  }
   const [expanded, setExpanded] = useState(false)
   const [expandedFlipped, setExpandedFlipped] = useState(false)
   const touchRef = useRef({ distance: 0, zoom: 1, x: 0, y: 0, panX: 0, panY: 0, pinching: false, moved: false, focalX: 0, focalY: 0 })
@@ -159,7 +167,12 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
   const frameRef = useRef(0)
   const lastFrameRef = useRef(0)
   const centerRef = useRef({ x: 0, y: 0 })
-  const flipExpanded = () => setExpandedFlipped((f) => !f)
+  const flipExpanded = () => {
+    const now = performance.now()
+    if (now < expandedFlipLockRef.current) return
+    expandedFlipLockRef.current = now + FLIP_MS
+    setExpandedFlipped((f) => !f)
+  }
   const flatMain = useFlat(flipped)
   const flatExpanded = useFlat(expandedFlipped)
 
@@ -209,6 +222,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     viewRef.current = { zoom: 1, x: 0, y: 0 }
     shownRef.current = { zoom: 1, x: 0, y: 0 }
     setExpandedFlipped(false)
+    expandedFlipLockRef.current = 0
     touchRef.current.moved = false
     setExpanded(true)
   }
