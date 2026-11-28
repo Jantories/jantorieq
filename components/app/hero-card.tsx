@@ -91,7 +91,6 @@ const circleBtn =
 const glassBtn =
   'flex size-11 items-center justify-center rounded-full bg-white/35 text-white transition hover:bg-white/45 active:scale-95'
 
-const DOUBLE_TAP_MS = 350
 const MAX_CARD_ZOOM = 2.45
 
 const EDGE_OVERSHOOT = 28
@@ -149,7 +148,15 @@ function useFlat(isFlipped: boolean) {
 
 export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: Props) {
   const [flipped, setFlipped] = useState(false)
-  const flip = () => setFlipped((f) => !f)
+  // Taps that land while the card is still turning are ignored, so the animation always plays once, uninterrupted.
+  const flipLockRef = useRef(0)
+  const expandedFlipLockRef = useRef(0)
+  const flip = () => {
+    const now = performance.now()
+    if (now < flipLockRef.current) return
+    flipLockRef.current = now + FLIP_MS
+    setFlipped((f) => !f)
+  }
   const [expanded, setExpanded] = useState(false)
   const [expandedFlipped, setExpandedFlipped] = useState(false)
   const touchRef = useRef({ distance: 0, zoom: 1, x: 0, y: 0, panX: 0, panY: 0, pinching: false, moved: false, focalX: 0, focalY: 0 })
@@ -160,7 +167,12 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
   const frameRef = useRef(0)
   const lastFrameRef = useRef(0)
   const centerRef = useRef({ x: 0, y: 0 })
-  const flipExpanded = () => setExpandedFlipped((f) => !f)
+  const flipExpanded = () => {
+    const now = performance.now()
+    if (now < expandedFlipLockRef.current) return
+    expandedFlipLockRef.current = now + FLIP_MS
+    setExpandedFlipped((f) => !f)
+  }
   const flatMain = useFlat(flipped)
   const flatExpanded = useFlat(expandedFlipped)
 
@@ -210,33 +222,14 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     viewRef.current = { zoom: 1, x: 0, y: 0 }
     shownRef.current = { zoom: 1, x: 0, y: 0 }
     setExpandedFlipped(false)
+    expandedFlipLockRef.current = 0
     touchRef.current.moved = false
     setExpanded(true)
   }
 
-  const lastTapRef = useRef(0)
-  const flipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(() => () => {
-    if (flipTimerRef.current) clearTimeout(flipTimerRef.current)
-  }, [])
-
-  // A single tap flips after the double-tap window; a second tap cancels it and expands the front face instead.
   function handleCardTap(e: React.MouseEvent) {
     if ((e.target as HTMLElement).closest('button, input, [contenteditable]')) return
-    const now = Date.now()
-    if (flipTimerRef.current && now - lastTapRef.current < DOUBLE_TAP_MS) {
-      clearTimeout(flipTimerRef.current)
-      flipTimerRef.current = null
-      lastTapRef.current = 0
-      openExpanded()
-      return
-    }
-    lastTapRef.current = now
-    flipTimerRef.current = setTimeout(() => {
-      flipTimerRef.current = null
-      flip()
-    }, DOUBLE_TAP_MS)
+    flip()
   }
 
   function handleExpandedTap(e: React.MouseEvent) {
