@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft } from 'lucide-react'
 import type { CardSeal, NumberOverlay } from '@/lib/app-content'
 import { ExpandIcon, FlipIcon, PersonIcon } from './card-action-icons'
+import { CardNumberOverlay } from './card-number-overlay'
 import { HoloIdCard, type HoloCardData } from './holo-id-card'
 import { beginGesture, endGesture, promoteLayer } from '@/lib/gesture'
 
@@ -50,10 +51,10 @@ function CardFace({
 }) {
   return (
     <div
-      className={`absolute inset-0 isolate overflow-hidden rounded-[4.5cqw] ${flat ? (back ? 'hidden' : '') : `[backface-visibility:hidden] ${back ? '[transform:rotateY(180deg)]' : ''}`} ${blurred ? 'bg-sky-100/40 blur-[5px]' : ''}`}
+      className={`absolute inset-0 isolate overflow-hidden rounded-[3.7cqw] ${flat ? (back ? 'hidden' : '') : `[backface-visibility:hidden] ${back ? '[transform:rotateY(180deg)]' : ''}`} ${blurred ? 'bg-sky-100/40 blur-[5px]' : ''}`}
     >
       {holoCard ? (
-        <HoloIdCard card={holoCard} portrait={portrait} className="rounded-[3.3cqw]" />
+        <HoloIdCard card={holoCard} portrait={portrait} className="rounded-[3.7cqw]" />
       ) : (
         <img
           src={face.large}
@@ -62,24 +63,11 @@ function CardFace({
           alt={label}
           draggable={false}
           decoding="async"
-          className={`size-full select-none rounded-[3.3cqw] ${face.cropRotate ? 'object-contain' : 'object-fill'}`}
+          className={`size-full select-none rounded-[3.7cqw] ${face.cropRotate ? 'object-contain' : 'object-fill'}`}
           style={face.cropScale || face.cropRotate ? { transform: `rotate(${face.cropRotate ?? 0}deg) scale(${face.cropScale ?? 1})` } : undefined}
         />
       )}
-      {numberOverlay && (
-        <span
-          className="pointer-events-none absolute whitespace-nowrap font-[DilleniaUPC,'Dillenia_UPC',serif] leading-none text-black"
-          style={{
-            left: `${numberOverlay.x}%`,
-            top: `${numberOverlay.y}%`,
-            fontSize: `${numberOverlay.size}cqw`,
-            color: numberOverlay.color,
-            transform: numberOverlay.align === 'center' ? 'translate(-50%, -50%)' : 'translateY(-50%)',
-          }}
-        >
-          {numberOverlay.text}
-        </span>
-      )}
+      {numberOverlay && <CardNumberOverlay overlay={numberOverlay} />}
       {seals && !blurred && <SealRainbow seals={seals} />}
     </div>
   )
@@ -350,7 +338,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     >
       <div
         className={`relative aspect-[1.585/1] w-full shadow-xl transition-transform duration-[1100ms] ease-in-out ${flat ? '' : '[transform-style:preserve-3d]'}`}
-        style={{ transform: flat ? 'none' : `rotateY(${isFlipped ? -180 : 0}deg)`, borderRadius: '4.5cqw' }}
+        style={{ transform: flat ? 'none' : `rotateY(${isFlipped ? -180 : 0}deg)`, borderRadius: '3.7cqw' }}
       >
         <CardFace face={card.front} label="บัตรด้านหน้า" blurred={locked} hiRes={hiRes} flat={flat} holoCard={card.holo ? card : undefined} portrait={card.portrait} seals={card.seals} numberOverlay={card.numberOverlay} />
         <CardFace face={card.back} label="บัตรด้านหลัง" back blurred={locked} hiRes={hiRes} flat={flat} numberOverlay={card.backOverlay} />
@@ -359,7 +347,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
         <button
           type="button"
           onClick={onRequestUnlock}
-          className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-[4.5cqw] bg-sky-100/10 text-[#4b4b4b] transition active:scale-[.98]"
+          className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-[3.7cqw] bg-sky-100/10 text-[#4b4b4b] transition active:scale-[.98]"
           aria-label="คลิกเพื่อแสดงบัตร"
         >
           <svg className="size-12" viewBox="0 0 64 64" fill="none" aria-hidden="true">

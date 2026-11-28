@@ -3,6 +3,8 @@
 import Image from 'next/image'
 import { ChevronLeft } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import type { NumberOverlay } from '@/lib/app-content'
+import { CardNumberOverlay } from './card-number-overlay'
 import { HoloIdCard, type HoloCardData } from './holo-id-card'
 import { BackButton } from './page-parts'
 import { beginGesture, endGesture, promoteLayer } from '@/lib/gesture'
@@ -24,7 +26,7 @@ function startFlip(lockRef: { current: number }) {
   return true
 }
 
-type HoloDocumentCardData = HoloCardData & { back: { large: string } }
+type HoloDocumentCardData = HoloCardData & { back: { large: string }; backOverlay?: NumberOverlay }
 
 function HoloDocumentCard({ card, portrait, flipped, onClick }: { card: HoloDocumentCardData; portrait?: string; flipped: boolean; onClick?: (event?: React.MouseEvent) => void }) {
   return (
@@ -36,12 +38,13 @@ function HoloDocumentCard({ card, portrait, flipped, onClick }: { card: HoloDocu
       onKeyDown={onClick ? (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onClick() } } : undefined}
       aria-label={onClick ? 'แตะหนึ่งครั้งเพื่อพลิกบัตร แตะสองครั้งเพื่อขยาย' : undefined}
     >
-      <div className="relative aspect-[810/500] w-full shadow-xl [transform-style:preserve-3d] transition-transform duration-[1100ms] ease-in-out" style={{ transform: `rotateY(${flipped ? -180 : 0}deg)`, borderRadius: '4.5cqw' }}>
-        <div className="absolute inset-0 isolate overflow-hidden rounded-[4.5cqw] [backface-visibility:hidden]">
-          <HoloIdCard card={card} portrait={portrait} className="rounded-[3.3cqw]" />
+      <div className="relative aspect-[810/500] w-full shadow-xl [transform-style:preserve-3d] transition-transform duration-[1100ms] ease-in-out" style={{ transform: `rotateY(${flipped ? -180 : 0}deg)`, borderRadius: '3.7cqw' }}>
+        <div className="absolute inset-0 isolate overflow-hidden rounded-[3.7cqw] [backface-visibility:hidden]">
+          <HoloIdCard card={card} portrait={portrait} className="rounded-[3.7cqw]" />
         </div>
-        <div className="absolute inset-0 isolate overflow-hidden rounded-[4.5cqw] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+        <div className="absolute inset-0 isolate overflow-hidden rounded-[3.7cqw] [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <Image src={card.back.large} alt="ด้านหลังบัตรประจำตัวประชาชน" fill sizes="(max-width: 448px) 92vw, 400px" className="scale-[1.02] object-fill" draggable={false} />
+          {card.backOverlay && <CardNumberOverlay overlay={card.backOverlay} />}
         </div>
       </div>
     </div>
