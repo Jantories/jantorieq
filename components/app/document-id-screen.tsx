@@ -27,11 +27,11 @@ function HoloDocumentCard({ card, portrait, flipped, onClick }: { card: HoloDocu
       onKeyDown={onClick ? (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onClick() } } : undefined}
       aria-label={onClick ? 'แตะหนึ่งครั้งเพื่อพลิกบัตร แตะสองครั้งเพื่อขยาย' : undefined}
     >
-      <div className="relative aspect-[810/500] w-full [transform-style:preserve-3d] transition-transform duration-700 ease-in-out" style={{ transform: `rotateY(${flipped ? -180 : 0}deg)` }}>
-        <div className="absolute inset-0 overflow-hidden rounded-[3.3cqw] [backface-visibility:hidden]">
-          <HoloIdCard card={card} portrait={portrait} />
+      <div className="relative aspect-[810/500] w-full [transform-style:preserve-3d] transition-transform duration-[1100ms] ease-in-out" style={{ transform: `rotateY(${flipped ? -180 : 0}deg)`, borderRadius: '4.5cqw' }}>
+        <div className="absolute inset-0 isolate overflow-hidden rounded-[4.5cqw] shadow-xl [backface-visibility:hidden]">
+          <HoloIdCard card={card} portrait={portrait} className="rounded-[3.3cqw]" />
         </div>
-        <div className="absolute inset-0 overflow-hidden rounded-[3.3cqw] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+        <div className="absolute inset-0 isolate overflow-hidden rounded-[4.5cqw] shadow-xl [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <Image src={card.back.large} alt="ด้านหลังบัตรประจำตัวประชาชน" fill sizes="(max-width: 448px) 92vw, 400px" className="scale-[1.02] object-fill" draggable={false} />
         </div>
       </div>
