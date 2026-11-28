@@ -124,9 +124,9 @@ const CARD_FONT_STYLES: Record<string, React.CSSProperties | undefined> = {
   eighth: { fontFamily: "'AlphaDilleniaEighth', Tahoma, sans-serif" },
 }
 
-type Props = { card: HoloCardData; portrait?: string; barcode?: string; className?: string; hideWhiteEdge?: boolean }
+type Props = { card: HoloCardData; portrait?: string; barcode?: string; className?: string }
 
-export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAULT_BARCODE, className = '', hideWhiteEdge = false }: Props) {
+export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAULT_BARCODE, className = '' }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const address = splitAddress(card.address)
 
@@ -250,12 +250,6 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
   return (
     <div ref={rootRef} role="img" aria-label="บัตรประจำตัวประชาชน" className={`holo-card ${className}`}>
       <svg className="holo-card-overlay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 500" preserveAspectRatio="none" aria-hidden="true" style={CARD_FONT_STYLES[card.cardFont ?? '']}>
-        {hideWhiteEdge && (
-          // The base art has a white strip behind the barcode; stretch the 1px column just right of it over the strip.
-          <svg x="0" y="150" width="86" height="350" viewBox="86 150 1 350" preserveAspectRatio="none">
-            <image x="0" y="0" width="810" height="500" preserveAspectRatio="none" href="/images/alpha/card-base.jpg" />
-          </svg>
-        )}
         <image x="15.8" y="174.67" width="54.4" height="297.67" preserveAspectRatio="none" href={barcode} />
         <image className={card.photoCode === '1040-02-04221656' ? 'holo-card-portrait-neutral' : undefined} x="624" y="240" width="162" height="202" preserveAspectRatio="xMidYMid slice" href={portrait} />
         {FIELDS.map((base) => {
