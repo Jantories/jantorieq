@@ -73,6 +73,8 @@ export type NumberOverlay = {
   /** 'center' treats x as the horizontal centre of the text */
   align?: 'left' | 'center'
   color?: string
+  /** Exact SVG text placed on the 810x500 card artboard; overrides the percent-based fields when present */
+  artboard?: { x: number; y: number; size: number; textLength: number; stroke: number }
 }
 
 // Seal positions for cards built from a provided full-card image (same template).
@@ -278,6 +280,15 @@ export const cardProfiles = {
     back: {
       small: '/images/card-back-8.png',
       large: '/images/card-back-8.png',
+    },
+    backOverlay: {
+      text: 'JC4-1770154-03',
+      x: 50.62,
+      y: 66.5,
+      size: 6.91,
+      align: 'center' as const,
+      color: '#8c8c8c',
+      artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.2 },
     },
   },
   ninth: {
