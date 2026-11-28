@@ -40,7 +40,7 @@ function HoloDocumentCard({ card, portrait, flipped, onClick }: { card: HoloDocu
     >
       <div className="relative aspect-[810/500] w-full shadow-xl [transform-style:preserve-3d] transition-transform duration-[1100ms] ease-in-out" style={{ transform: `rotateY(${flipped ? -180 : 0}deg)`, borderRadius: '3.7cqw' }}>
         <div className="absolute inset-0 isolate overflow-hidden rounded-[3.7cqw] [backface-visibility:hidden]">
-          <HoloIdCard card={card} portrait={portrait} className="rounded-[3.7cqw]" hideWhiteEdge />
+          <HoloIdCard card={card} portrait={portrait} className="origin-center scale-[1.025] rounded-[3.7cqw]" hideWhiteEdge />
         </div>
         <div className="absolute inset-0 isolate overflow-hidden rounded-[3.7cqw] [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <Image src={card.back.large} alt="ด้านหลังบัตรประจำตัวประชาชน" fill sizes="(max-width: 448px) 92vw, 400px" className="scale-[1.02] object-fill" draggable={false} />
