@@ -231,10 +231,6 @@ export const cardProfiles = {
     ...firstCard,
     ...liveCard,
     portrait: '/images/alpha/portrait-sixth.png',
-    cardFont: 'card' as const,
-    fieldOverrides: {
-      number: { x: 346, y: 91.2 },
-    },
     number: '1 1020 03992 77 1',
     fullNameTh: 'น.ส. ธนวรรณ รักมั่งคั่งทวี',
     firstNameEn: 'Miss Thanawan',
