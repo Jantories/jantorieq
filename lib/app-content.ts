@@ -247,6 +247,19 @@ export const cardProfiles = {
     expiryTh: '21 ส.ค. 2578',
     expiryEn: '21 Aug. 2035',
     photoCode: '1020-03-11151522',
+    back: {
+      small: '/images/card-back-6.png',
+      large: '/images/card-back-6.png',
+    },
+    backOverlay: {
+      text: 'JC4-2061549-19',
+      x: 50.62,
+      y: 66.5,
+      size: 6.91,
+      align: 'center' as const,
+      color: '#8c8c8c',
+      artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.2 },
+    },
   },
   seventh: {
     ...firstCard,
