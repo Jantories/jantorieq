@@ -377,6 +377,19 @@ export const cardProfiles = {
     expiryTh: '11 มิ.ย. 2575',
     expiryEn: '11 Jun. 2032',
     photoCode: '1007-02-11041759',
+    back: {
+      small: '/images/card-back-6.png',
+      large: '/images/card-back-6.png',
+    },
+    backOverlay: {
+      text: 'ME5-1725192-60',
+      x: 50.62,
+      y: 66.5,
+      size: 6.91,
+      align: 'center' as const,
+      color: '#8c8c8c',
+      artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.2 },
+    },
   },
 } as const
 
