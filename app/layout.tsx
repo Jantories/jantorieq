@@ -13,7 +13,6 @@ const kanit = Kanit({
 
 const notoSansThai = Noto_Sans_Thai({
   subsets: ['thai', 'latin'],
-  weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-noto-thai',
 })
