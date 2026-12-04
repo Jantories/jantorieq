@@ -17,6 +17,7 @@ export const profiles = {
   eighth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ วีริณฒิรา วงศ์ธนินยา', avatar: '/images/alpha/portrait-eighth.png' },
   ninth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ผู้ใช้งานคนที่เก้า' },
   tenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิวกร สุสัมพันธ์ไพบูลย์', avatar: '/images/card-photo-siwakorn.png' },
+  eleventh: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิระ เพ็ญกิตติ', avatar: '/images/alpha/portrait-eleventh.png' },
 } as const
 
 export const card = {
@@ -360,6 +361,36 @@ export const cardProfiles = {
       large: '/images/card-back-1-id.png',
     },
   },
+  eleventh: {
+    ...firstCard,
+    ...liveCard,
+    portrait: '/images/alpha/portrait-eleventh.png',
+    number: '1 1039 00256 73 7',
+    fullNameTh: 'นาย ศิระ เพ็ญกิตติ',
+    firstNameEn: 'Mr. Sira',
+    lastNameEn: 'Penkitti',
+    birthTh: '12 มิ.ย. 2549',
+    birthEn: '12 Jun. 2006',
+    address: 'ที่อยู่ 5 ซ.สวรรค์วิถี แขวงสามเสนนอก เขตห้วยขวาง\nกรุงเทพมหานคร',
+    issueTh: '4 พ.ย. 2566',
+    issueEn: '4 Nov. 2023',
+    expiryTh: '11 มิ.ย. 2575',
+    expiryEn: '11 Jun. 2032',
+    photoCode: '1007-02-11041759',
+    back: {
+      small: '/images/card-back-6.png',
+      large: '/images/card-back-6.png',
+    },
+    backOverlay: {
+      text: 'ME5-1725192-60',
+      x: 50.62,
+      y: 66.5,
+      size: 6.91,
+      align: 'center' as const,
+      color: '#8c8c8c',
+      artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.2 },
+    },
+  },
 } as const
 
 export const sections = {
@@ -657,6 +688,17 @@ export const cardInfoProfiles = {
     birth: '18 ธ.ค. 2548',
     issue: '13 พ.ค. 2567',
     expiry: '17 ธ.ค. 2575',
+  },
+  eleventh: {
+    ...firstCardInfo,
+    photo: '/images/alpha/portrait-eleventh.png',
+    number: '1-1039-00256-73-7',
+    nameTh: 'นาย ศิระ เพ็ญกิตติ',
+    nameEn: 'Mr. Sira  Penkitti',
+    address: '5 ซ.สวรรค์วิถี แขวงสามเสนนอก เขตห้วยขวาง กรุงเทพมหานคร',
+    birth: '12 มิ.ย. 2549',
+    issue: '4 พ.ย. 2566',
+    expiry: '11 มิ.ย. 2575',
   },
 } as const
 
