@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronLeft } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronUp } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { BackButton } from './page-parts'
 import { HouseInfoArtwork } from './house-info-artwork'
@@ -26,6 +26,7 @@ export function HouseRegistrationScreen({ onBack, imageSrcs }: Props) {
   ]
   const [isFullOpen, setIsFullOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+  const isLastSlide = activeIndex === SLIDES.length - 1
   const viewer = useCardViewer(FACE_WIDTH / FACE_HEIGHT, (direction) => goTo(activeIndex + direction))
 
   function goTo(index: number) {
@@ -118,6 +119,22 @@ export function HouseRegistrationScreen({ onBack, imageSrcs }: Props) {
             onClick={closeFull}
           >
             <ChevronLeft className="size-8" strokeWidth={2.5} />
+          </button>
+
+          <button
+            type="button"
+            aria-label={isLastSlide ? 'กลับไปรายการเกี่ยวกับบ้าน' : 'ไปรายการบุคคลในบ้าน'}
+            className="absolute right-5 top-[max(env(safe-area-inset-top),1.25rem)] z-10 flex size-11 items-center justify-center rounded-full bg-white/35 text-white transition hover:bg-white/45 active:scale-95"
+            onClick={(event) => {
+              event.stopPropagation()
+              goTo(isLastSlide ? activeIndex - 1 : activeIndex + 1)
+            }}
+          >
+            {isLastSlide ? (
+              <ChevronUp className="size-8" strokeWidth={2.5} />
+            ) : (
+              <ChevronDown className="size-8" strokeWidth={2.5} />
+            )}
           </button>
 
           <div
