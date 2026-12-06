@@ -38,6 +38,7 @@ const birthCertificateImages: Record<string, string | undefined> = {
 }
 const houseRegistrationImages: Record<string, { info: string; members: string } | undefined> = {
   tenth: { info: '/images/house-info-tenth.svg', members: '/images/house-members-tenth.svg' },
+  eleventh: { info: '/images/house-info-eleventh.svg', members: '/images/house-members-eleventh.svg' },
 }
 
 type Screen = 'notifications' | 'cardInfo' | 'documentId' | 'houseRegistration' | 'birthCertificate' | 'scan' | 'checkRequests' | 'certify' | 'move' | 'announcement' | null
@@ -218,7 +219,7 @@ export function AppShell() {
     if (tab === 'docs') {
       const hasCivilDocuments = civilDocumentProfiles.includes(authenticatedAs)
       const hasBirthCertificate = hasCivilDocuments || authenticatedAs in birthCertificateImages
-      return <DocumentsTab onAction={notify} onOpenIdCard={() => setScreen('documentId')} onOpenHouse={hasCivilDocuments ? () => setScreen('houseRegistration') : undefined} onOpenBirth={hasBirthCertificate ? () => setScreen('birthCertificate') : undefined} onNotFound={setNotFoundDocument} />
+      return <DocumentsTab onAction={notify} onOpenIdCard={() => setScreen('documentId')} onOpenHouse={hasCivilDocuments || authenticatedAs in houseRegistrationImages ? () => setScreen('houseRegistration') : undefined} onOpenBirth={hasBirthCertificate ? () => setScreen('birthCertificate') : undefined} onNotFound={setNotFoundDocument} />
     }
     if (tab === 'history') return <HistoryTab onAction={notify} />
     if (tab === 'settings') return <SettingsTab onAction={notify} onLogout={openLogout} />
