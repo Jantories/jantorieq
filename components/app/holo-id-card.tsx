@@ -19,7 +19,7 @@ export type HoloCardData = {
   cardFont?: 'card' | 'eighth'
   /** Per-card position/size tweaks for individual fields, keyed by field id */
   fieldOverrides?: Readonly<Record<string, Partial<Pick<Field, 'x' | 'y' | 'size' | 'stroke'>>>>
-  /** A finished full-card image (text, portrait and barcode included): it replaces the live text overlay and only the holographic watermark seals are drawn over it */
+  /** Transparent SVG overlay for printed text, portrait, and barcode; it renders above the hologram while the card base stays behind it. */
   overlayImage?: string
   /** 'plus20': the supplied HTML's holographic watermark, a single rainbow that drifts across the whole card in one direction */
   holoMode?: 'plus20'
