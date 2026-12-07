@@ -1,0 +1,93 @@
+@font-face {
+  font-family: 'FirstCardDillenia';
+  src: url('/cards/first/font.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.fc-card {
+  --o: 0cqw;
+  --s: 0%;
+  --seal: url('/cards/first/seal.png');
+  --text: url('/cards/first/text.png');
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: inset(1% 0.5% 0.6% 0.5% round 3% / 5%);
+  background: url('/cards/first/base.jpg') center / 100% 100% no-repeat;
+}
+
+.fc-seal,
+.fc-txt {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fc-seal {
+  aspect-ratio: 360 / 368;
+  -webkit-mask: var(--seal) center / 100% 100% no-repeat;
+  mask: var(--seal) center / 100% 100% no-repeat;
+}
+
+.fc-txt {
+  aspect-ratio: 360 / 44;
+  -webkit-mask: var(--text) center / 100% 100% no-repeat;
+  mask: var(--text) center / 100% 100% no-repeat;
+}
+
+.fc-holo {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    325deg,
+    rgb(165 183 253 / 0.56) calc(var(--o) + 0cqw),
+    rgb(179 170 253 / 0.56) calc(var(--o) + 2.625cqw),
+    rgb(194 162 250 / 0.56) calc(var(--o) + 5.25cqw),
+    rgb(211 159 238 / 0.56) calc(var(--o) + 7.875cqw),
+    rgb(232 156 218 / 0.56) calc(var(--o) + 10.5cqw),
+    rgb(245 156 202 / 0.56) calc(var(--o) + 13.125cqw),
+    rgb(249 162 184 / 0.58) calc(var(--o) + 15.75cqw),
+    rgb(251 173 163 / 0.59) calc(var(--o) + 18.375cqw),
+    rgb(252 181 147 / 0.6) calc(var(--o) + 21cqw),
+    rgb(250 191 135 / 0.59) calc(var(--o) + 23.625cqw),
+    rgb(244 205 126 / 0.59) calc(var(--o) + 26.25cqw),
+    rgb(238 218 119 / 0.59) calc(var(--o) + 28.875cqw),
+    rgb(223 226 127 / 0.6) calc(var(--o) + 31.5cqw),
+    rgb(197 228 150 / 0.61) calc(var(--o) + 34.125cqw),
+    rgb(164 230 180 / 0.61) calc(var(--o) + 36.75cqw),
+    rgb(143 229 200 / 0.6) calc(var(--o) + 39.375cqw),
+    rgb(140 223 216 / 0.59) calc(var(--o) + 42cqw),
+    rgb(143 214 237 / 0.59) calc(var(--o) + 44.625cqw),
+    rgb(146 206 249 / 0.59) calc(var(--o) + 47.25cqw),
+    rgb(153 196 253 / 0.58) calc(var(--o) + 49.875cqw),
+    rgb(165 183 253 / 0.56) calc(var(--o) + 52.5cqw)
+  );
+}
+
+.fc-bg-text {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('/cards/first/bg-text.png') center / 100% 100% no-repeat;
+}
+
+.fc-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  font-family: 'FirstCardDillenia', Tahoma, sans-serif;
+  font-weight: 400;
+}
+
+.fc-field {
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  user-select: none;
+  -webkit-user-select: none;
+}
