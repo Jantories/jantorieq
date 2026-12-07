@@ -79,6 +79,14 @@ const circleBtn =
 const glassBtn =
   'flex size-11 items-center justify-center rounded-full bg-white/35 text-white transition hover:bg-white/45 active:scale-95'
 
+// While the card is zoomed in, the card page freezes its hologram shimmer (it reads this attribute),
+// so panning only moves a finished picture and the text stays sharp.
+function setZoomedFlag(zoomed: boolean) {
+  const root = document.documentElement
+  if (zoomed) root.setAttribute('data-card-zoomed', '')
+  else root.removeAttribute('data-card-zoomed')
+}
+
 const DOUBLE_TAP_MS = 350
 const MAX_CARD_ZOOM = 2.45
 
@@ -192,6 +200,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
 
   const applyView = (nextZoom: number, nextPan: { x: number; y: number }) => {
     viewRef.current = { zoom: nextZoom, x: nextPan.x, y: nextPan.y }
+    setZoomedFlag(nextZoom > 1.02)
     // Pauses the holographic shimmer and seal animations while the card is being pinched or dragged.
     beginGesture()
     if (!frameRef.current) frameRef.current = requestAnimationFrame(paintView)
@@ -201,6 +210,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     () => () => {
       cancelAnimationFrame(frameRef.current)
       endGesture(0)
+      setZoomedFlag(false)
     },
     [],
   )
@@ -210,6 +220,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     frameRef.current = 0
     viewRef.current = { zoom: 1, x: 0, y: 0 }
     shownRef.current = { zoom: 1, x: 0, y: 0 }
+    setZoomedFlag(false)
     setExpandedFlipped(false)
     expandedFlipLockRef.current = 0
     touchRef.current.moved = false
@@ -397,7 +408,15 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
           onTouchEnd={handleExpandedTouchEnd}
         >
           <div className="absolute inset-x-5 top-[max(env(safe-area-inset-top),1.25rem)] z-10 flex justify-between">
-            <button type="button" onClick={() => setExpanded(false)} aria-label="ย้อนกลับ" className={glassBtn}>
+            <button
+              type="button"
+              onClick={() => {
+                setZoomedFlag(false)
+                setExpanded(false)
+              }}
+              aria-label="ย้อนกลับ"
+              className={glassBtn}
+            >
               <ChevronLeft className="size-8" strokeWidth={2.5} />
             </button>
             <button type="button" onClick={flipExpanded} aria-label="พลิกบัตร" data-no-loader data-card-flip className={glassBtn}>

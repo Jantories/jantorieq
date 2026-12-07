@@ -88,8 +88,9 @@
   .zoom-ctl button:focus-visible{ outline:2px solid #263a79; outline-offset:2px; }
   /* Embedded inside the app: fill the host frame, no background, pan/zoom and drop shadow are handled by the app */
   html.embed, html.embed body{ background:transparent; }
-  html.embed .viewport{ position:absolute; cursor:default; }
-  html.embed .frame{ width:100% !important; transform:none !important; filter:none; }
+  html.embed .viewport{ position:absolute; inset:0; display:block; cursor:default; }
+  html.embed .frame{ width:100% !important; height:100% !important; aspect-ratio:auto; transform:none !important; filter:none; }
+  html.embed .card{ clip-path:inset(0 round 3.7% / 5.9%); }
   html.embed .zoom-ctl{ display:none; }
 </style>
 </head>
@@ -185,7 +186,11 @@
   var card=document.querySelector('.card');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var driftSpeed=(parseFloat(card.dataset.holoSpeed)||10)*0.3;
-  var aim=0, cur=0, tilt=0, t0=performance.now();
+  var aim=0, cur=0, tilt=0, t0=performance.now(), drift=0, last=t0;
+  /* Inside the app, the hologram shimmer stands still while the card is pinched, dragged or zoomed in,
+     so the browser only has to move one finished picture and the text stays crisp. */
+  var host=null; try{ if(self!==top) host=parent.document.documentElement; }catch(e){}
+  function still(){ return !!host && (host.hasAttribute('data-gesture') || host.hasAttribute('data-card-zoomed')); }
   function aimFrom(cx,cy){ aim=((cx/innerWidth)*0.6+(cy/innerHeight)*0.4)*52.5*1.5; }
   addEventListener('pointermove',function(e){ aimFrom(e.clientX,e.clientY); });
   addEventListener('deviceorientation',function(e){
@@ -193,9 +198,12 @@
     tilt=(e.gamma/45)*26+((e.beta||0)/45)*13;
   });
   (function loop(now){
-    cur+=(aim-cur)*0.08;
-    var drift=reduce?0:((now-t0)/1000)*driftSpeed;
-    card.style.setProperty('--o',(cur+tilt+drift).toFixed(3)+'cqw');
+    var dt=Math.min(64,now-last); last=now;
+    if(!still()){
+      cur+=(aim-cur)*0.08;
+      if(!reduce) drift+=(dt/1000)*driftSpeed;
+      card.style.setProperty('--o',(cur+tilt+drift).toFixed(3)+'cqw');
+    }
     requestAnimationFrame(loop);
   })(t0);
 })();
