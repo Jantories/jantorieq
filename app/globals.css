@@ -541,6 +541,7 @@ html[data-forced-portrait] .min-h-\[80dvh\] {
 .holo-seal,
 .holo-seal-text {
   position: absolute;
+  z-index: 0;
   overflow: hidden;
   opacity: 0.9;
   mix-blend-mode: multiply;

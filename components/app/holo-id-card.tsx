@@ -19,13 +19,15 @@ export type HoloCardData = {
   cardFont?: 'card' | 'eighth'
   /** Per-card position/size tweaks for individual fields, keyed by field id */
   fieldOverrides?: Readonly<Record<string, Partial<Pick<Field, 'x' | 'y' | 'size' | 'stroke'>>>>
+  /** Transparent PNG text mask from the supplied card HTML; it clears hologram color behind printed labels. */
+  overlayTextMask?: string
   /** Transparent SVG overlay for printed text, portrait, and barcode; it renders above the hologram while the card base stays behind it. */
   overlayImage?: string
   /** 'plus20': the supplied HTML's holographic watermark, a single rainbow that drifts across the whole card in one direction */
   holoMode?: 'plus20'
 }
 
-type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'overlayImage' | 'holoMode'> | 'address1' | 'address2'
+type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'overlayImage' | 'overlayTextMask' | 'holoMode'> | 'address1' | 'address2'
 
 type Field = {
   id: string
@@ -319,6 +321,14 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
           {card.holoMode !== 'plus20' && <i className="holo-sheen" />}
         </div>
       ))}
+      {card.overlayTextMask && (
+        <img
+          src={card.overlayTextMask}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+        />
+      )}
       {card.overlayImage && (
         <img
           src={card.overlayImage}

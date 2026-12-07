@@ -130,6 +130,7 @@ export const cardProfiles = {
     birthEn: '19 Nov. 2006',
     // The card base stays behind the hologram; this transparent SVG overlay carries the print details above it.
     holo: true as boolean,
+    overlayTextMask: '/images/alpha/card-text-mask.png' as string | undefined,
     overlayImage: '/images/alpha/card-front-1-overlay.svg' as string | undefined,
     holoMode: 'plus20' as 'plus20' | undefined,
     seals: [],
