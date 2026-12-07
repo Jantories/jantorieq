@@ -133,6 +133,7 @@ export const cardProfiles = {
     baseImage: '/images/card-front-1-alpha.svg' as string | undefined,
     // Printed labels re-drawn above the seals, as in the supplied HTML
     topImage: '/images/alpha/card-labels.png' as string | undefined,
+    holoMode: 'plus20' as 'plus20' | undefined,
     seals: [],
     front: {
       small: '/images/card-front-1-alpha.svg',

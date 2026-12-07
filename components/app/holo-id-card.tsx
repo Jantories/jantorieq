@@ -23,9 +23,11 @@ export type HoloCardData = {
   baseImage?: string
   /** A transparent full-card image drawn above the watermark seals (re-prints the printed labels so the seals never cover them) */
   topImage?: string
+  /** 'plus20': the supplied HTML's holographic watermark, a single rainbow that drifts across the whole card in one direction */
+  holoMode?: 'plus20'
 }
 
-type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'baseImage' | 'topImage'> | 'address1' | 'address2'
+type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'baseImage' | 'topImage' | 'holoMode'> | 'address1' | 'address2'
 
 type Field = {
   id: string
@@ -161,6 +163,37 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
     const root = rootRef.current
     if (!root) return
     const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-holo]'))
+
+    if (card.holoMode === 'plus20') {
+      // Same motion as the supplied HTML: one colour wave (period 52.5cqw, 10s per cycle) travelling
+      // in the same direction over the whole card; each seal is phase-shifted by its position so the
+      // colours line up across seals.
+      const PERIOD_CQW = 52.5
+      const SECONDS_PER_CYCLE = 10
+      const DX = -0.574
+      const DY = -0.819
+      const HEIGHT_RATIO = 500 / 810
+      const phases = nodes.map((node) => -(parseFloat(node.style.left) * DX + parseFloat(node.style.top) * HEIGHT_RATIO * DY))
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      let base = 0
+      let prev = performance.now()
+      let id = 0
+      const paint = () => {
+        nodes.forEach((node, k) => node.style.setProperty('--o', mod(base + phases[k], PERIOD_CQW).toFixed(3) + 'cqw'))
+      }
+      const tick = (t: number) => {
+        const dt = Math.min(0.1, (t - prev) / 1000)
+        prev = t
+        if (!document.hidden && !root.closest('[data-gesture]')) {
+          base += (PERIOD_CQW / SECONDS_PER_CYCLE) * dt
+          paint()
+        }
+        id = requestAnimationFrame(tick)
+      }
+      paint()
+      if (!still) id = requestAnimationFrame(tick)
+      return () => cancelAnimationFrame(id)
+    }
     const dirs = nodes.map(() => 1)
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let target = 0
@@ -249,14 +282,14 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
       window.removeEventListener('pointermove', onPointer)
       window.removeEventListener('deviceorientation', onTilt)
     }
-  }, [])
+  }, [card.holoMode])
 
   return (
     <div
       ref={rootRef}
       role="img"
       aria-label="บัตรประจำตัวประชาชน"
-      className={`holo-card ${className}`}
+      className={`holo-card ${card.holoMode === 'plus20' ? 'holo-card-plus20' : ''} ${className}`}
       style={card.baseImage ? { background: `url('${card.baseImage}') center / 100% 100% no-repeat` } : undefined}
     >
       {!card.baseImage && (
@@ -286,7 +319,7 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
           }}
         >
           <i className="holo-band" />
-          <i className="holo-sheen" />
+          {card.holoMode !== 'plus20' && <i className="holo-sheen" />}
         </div>
       ))}
       {card.topImage && (
