@@ -131,6 +131,8 @@ export const cardProfiles = {
     // The front is the supplied SVG; HoloIdCard draws only the animated holographic watermark seals over it.
     holo: true as boolean,
     baseImage: '/images/card-front-1-alpha.svg' as string | undefined,
+    // Printed labels re-drawn above the seals, as in the supplied HTML
+    topImage: '/images/alpha/card-labels.png' as string | undefined,
     seals: [],
     front: {
       small: '/images/card-front-1-alpha.svg',
