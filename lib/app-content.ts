@@ -97,6 +97,8 @@ const firstCard = {
   holo: false as boolean,
   // Portrait shown on the live card (cropped from the person's photo); the default portrait is used when omitted
   portrait: undefined as string | undefined,
+  // A finished full-card image shown instead of the live-drawn text (watermark seals are still drawn over it)
+  baseImage: undefined as string | undefined,
   number: '1 3099 03735 85 1',
   fullNameTh: 'นาย ไอย์ณพงศ์ ริ้วศรีกุล',
   firstNameEn: 'Mr. Ainapong',
@@ -126,8 +128,9 @@ export const cardProfiles = {
     ...firstCard,
     birthTh: '19 พ.ย. 2549',
     birthEn: '19 Nov. 2006',
-    // The front is the supplied SVG, shown as-is.
-    holo: false as boolean,
+    // The front is the supplied SVG; HoloIdCard draws only the animated holographic watermark seals over it.
+    holo: true as boolean,
+    baseImage: '/images/card-front-1-alpha.svg' as string | undefined,
     seals: [],
     front: {
       small: '/images/card-front-1-alpha.svg',
