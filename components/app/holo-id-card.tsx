@@ -20,12 +20,12 @@ export type HoloCardData = {
   /** Per-card position/size tweaks for individual fields, keyed by field id */
   fieldOverrides?: Readonly<Record<string, Partial<Pick<Field, 'x' | 'y' | 'size' | 'stroke'>>>>
   /** A finished full-card image (text, portrait and barcode included): it replaces the live text overlay and only the holographic watermark seals are drawn over it */
-  baseImage?: string
+  overlayImage?: string
   /** 'plus20': the supplied HTML's holographic watermark, a single rainbow that drifts across the whole card in one direction */
   holoMode?: 'plus20'
 }
 
-type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'baseImage' | 'holoMode'> | 'address1' | 'address2'
+type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'overlayImage' | 'holoMode'> | 'address1' | 'address2'
 
 type Field = {
   id: string
@@ -289,7 +289,7 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
       aria-label="บัตรประจำตัวประชาชน"
       className={`holo-card ${card.holoMode === 'plus20' ? 'holo-card-plus20' : ''} ${className}`}
     >
-      {!card.baseImage && (
+      {!card.overlayImage && (
         <svg className="holo-card-overlay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 500" preserveAspectRatio="none" aria-hidden="true" style={CARD_FONT_STYLES[card.cardFont ?? '']}>
           <image x="15.8" y="174.67" width="54.4" height="297.67" preserveAspectRatio="none" href={barcode} />
           <image className={card.photoCode === '1040-02-04221656' ? 'holo-card-portrait-neutral' : undefined} x="624" y="240" width="162" height="202" preserveAspectRatio="xMidYMid slice" href={portrait} />
@@ -319,12 +319,12 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
           {card.holoMode !== 'plus20' && <i className="holo-sheen" />}
         </div>
       ))}
-      {card.baseImage && (
+      {card.overlayImage && (
         <img
-          src={card.baseImage}
+          src={card.overlayImage}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
+          className="pointer-events-none absolute inset-0 z-[1] h-full w-full"
         />
       )}
     </div>
