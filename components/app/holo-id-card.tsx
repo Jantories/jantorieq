@@ -288,7 +288,6 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
       role="img"
       aria-label="บัตรประจำตัวประชาชน"
       className={`holo-card ${card.holoMode === 'plus20' ? 'holo-card-plus20' : ''} ${className}`}
-      style={card.baseImage ? { background: `url('${card.baseImage}') center / 100% 100% no-repeat` } : undefined}
     >
       {!card.baseImage && (
         <svg className="holo-card-overlay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 500" preserveAspectRatio="none" aria-hidden="true" style={CARD_FONT_STYLES[card.cardFont ?? '']}>
@@ -320,6 +319,14 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
           {card.holoMode !== 'plus20' && <i className="holo-sheen" />}
         </div>
       ))}
+      {card.baseImage && (
+        <img
+          src={card.baseImage}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
+        />
+      )}
     </div>
   )
 }
