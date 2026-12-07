@@ -97,6 +97,8 @@ const firstCard = {
   holo: false as boolean,
   // Portrait shown on the live card (cropped from the person's photo); the default portrait is used when omitted
   portrait: undefined as string | undefined,
+  // A finished full-card image shown instead of the live-drawn text (watermark seals are still drawn over it)
+    overlayImage: undefined as string | undefined,
   number: '1 3099 03735 85 1',
   fullNameTh: 'นาย ไอย์ณพงศ์ ริ้วศรีกุล',
   firstNameEn: 'Mr. Ainapong',
@@ -126,12 +128,15 @@ export const cardProfiles = {
     ...firstCard,
     birthTh: '19 พ.ย. 2549',
     birthEn: '19 Nov. 2006',
-    // Rendered live by HoloIdCard (text, portrait and animated holographic seals are code, not an image).
-    ...liveCard,
-    address: 'ที่อยู่ 376 ซ.มิตราภาพ 15 ต.ในเมือง อ.เมืองนครราชสีมา จ.นครราชสีมา',
+    // The card base stays behind the hologram; this transparent SVG overlay carries the print details above it.
+    holo: true as boolean,
+    overlayTextMask: '/images/alpha/card-text-mask.png' as string | undefined,
+    overlayImage: '/images/alpha/card-front-1-overlay.svg' as string | undefined,
+    holoMode: 'plus20' as 'plus20' | undefined,
+    seals: [],
     front: {
-      small: '/images/card-front-1-alpha.png',
-      large: '/images/card-front-1-alpha.png',
+      small: '/images/card-front-1-alpha.svg',
+      large: '/images/card-front-1-alpha.svg',
     },
   },
   second: {
