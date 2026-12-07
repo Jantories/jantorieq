@@ -21,13 +21,11 @@ export type HoloCardData = {
   fieldOverrides?: Readonly<Record<string, Partial<Pick<Field, 'x' | 'y' | 'size' | 'stroke'>>>>
   /** A finished full-card image (text, portrait and barcode included): it replaces the live text overlay and only the holographic watermark seals are drawn over it */
   baseImage?: string
-  /** A transparent full-card image drawn above the watermark seals (re-prints the printed labels so the seals never cover them) */
-  topImage?: string
   /** 'plus20': the supplied HTML's holographic watermark, a single rainbow that drifts across the whole card in one direction */
   holoMode?: 'plus20'
 }
 
-type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'baseImage' | 'topImage' | 'holoMode'> | 'address1' | 'address2'
+type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'baseImage' | 'holoMode'> | 'address1' | 'address2'
 
 type Field = {
   id: string
@@ -322,13 +320,6 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
           {card.holoMode !== 'plus20' && <i className="holo-sheen" />}
         </div>
       ))}
-      {card.topImage && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2]"
-          style={{ background: `url('${card.topImage}') center / 100% 100% no-repeat` }}
-        />
-      )}
     </div>
   )
 }
