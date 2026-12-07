@@ -126,7 +126,7 @@ export const cardProfiles = {
     ...firstCard,
     birthTh: '19 พ.ย. 2549',
     birthEn: '19 Nov. 2006',
-    // The front is the supplied card HTML (/public/card-first.html), rendered by FirstCardFront.
+    // The front is the supplied card HTML (/public/card (1).html), rendered by FirstCardFront.
     holo: true as boolean,
     htmlFront: true as boolean,
     seals: [],
