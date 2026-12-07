@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { FirstCardFront } from './first-card-front'
 
 export type HoloCardData = {
   number: string
@@ -19,15 +20,11 @@ export type HoloCardData = {
   cardFont?: 'card' | 'eighth'
   /** Per-card position/size tweaks for individual fields, keyed by field id */
   fieldOverrides?: Readonly<Record<string, Partial<Pick<Field, 'x' | 'y' | 'size' | 'stroke'>>>>
-  /** Transparent PNG text mask from the supplied card HTML; it clears hologram color behind printed labels. */
-  overlayTextMask?: string
-  /** Transparent SVG overlay for printed text, portrait, and barcode; it renders above the hologram while the card base stays behind it. */
-  overlayImage?: string
-  /** 'plus20': the supplied HTML's holographic watermark, a single rainbow that drifts across the whole card in one direction */
-  holoMode?: 'plus20'
+  /** Draw the front from the supplied card HTML (FirstCardFront) instead of the live-drawn fields below */
+  htmlFront?: boolean
 }
 
-type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'overlayImage' | 'overlayTextMask' | 'holoMode'> | 'address1' | 'address2'
+type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'htmlFront'> | 'address1' | 'address2'
 
 type Field = {
   id: string
@@ -132,7 +129,11 @@ const CARD_FONT_STYLES: Record<string, React.CSSProperties | undefined> = {
 
 type Props = { card: HoloCardData; portrait?: string; barcode?: string; className?: string }
 
-export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAULT_BARCODE, className = '' }: Props) {
+export function HoloIdCard(props: Props) {
+  return props.card.htmlFront ? <FirstCardFront className={props.className} /> : <LiveHoloIdCard {...props} />
+}
+
+function LiveHoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAULT_BARCODE, className = '' }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const address = splitAddress(card.address)
 
@@ -164,36 +165,6 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
     if (!root) return
     const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-holo]'))
 
-    if (card.holoMode === 'plus20') {
-      // Same motion as the supplied HTML: one colour wave (period 52.5cqw, 10s per cycle) travelling
-      // in the same direction over the whole card; each seal is phase-shifted by its position so the
-      // colours line up across seals.
-      const PERIOD_CQW = 52.5
-      const SECONDS_PER_CYCLE = 10
-      const DX = -0.574
-      const DY = -0.819
-      const HEIGHT_RATIO = 500 / 810
-      const phases = nodes.map((node) => -(parseFloat(node.style.left) * DX + parseFloat(node.style.top) * HEIGHT_RATIO * DY))
-      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      let base = 0
-      let prev = performance.now()
-      let id = 0
-      const paint = () => {
-        nodes.forEach((node, k) => node.style.setProperty('--o', mod(base + phases[k], PERIOD_CQW).toFixed(3) + 'cqw'))
-      }
-      const tick = (t: number) => {
-        const dt = Math.min(0.1, (t - prev) / 1000)
-        prev = t
-        if (!document.hidden && !root.closest('[data-gesture]')) {
-          base += (PERIOD_CQW / SECONDS_PER_CYCLE) * dt
-          paint()
-        }
-        id = requestAnimationFrame(tick)
-      }
-      paint()
-      if (!still) id = requestAnimationFrame(tick)
-      return () => cancelAnimationFrame(id)
-    }
     const dirs = nodes.map(() => 1)
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let target = 0
@@ -282,29 +253,22 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
       window.removeEventListener('pointermove', onPointer)
       window.removeEventListener('deviceorientation', onTilt)
     }
-  }, [card.holoMode])
+  }, [])
 
   return (
-    <div
-      ref={rootRef}
-      role="img"
-      aria-label="บัตรประจำตัวประชาชน"
-      className={`holo-card ${card.holoMode === 'plus20' ? 'holo-card-plus20' : ''} ${className}`}
-    >
-      {!card.overlayImage && (
-        <svg className="holo-card-overlay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 500" preserveAspectRatio="none" aria-hidden="true" style={CARD_FONT_STYLES[card.cardFont ?? '']}>
-          <image x="15.8" y="174.67" width="54.4" height="297.67" preserveAspectRatio="none" href={barcode} />
-          <image className={card.photoCode === '1040-02-04221656' ? 'holo-card-portrait-neutral' : undefined} x="624" y="240" width="162" height="202" preserveAspectRatio="xMidYMid slice" href={portrait} />
-          {FIELDS.map((base) => {
-            const f = { ...base, ...card.fieldOverrides?.[base.id] }
-            return (
-              <text key={f.id} x={f.x} y={f.y} fontSize={f.size} fill={f.fill} stroke={f.fill} strokeWidth={f.stroke} data-max-right={f.maxRight}>
-                {fieldText(f, card, address)}
-              </text>
-            )
-          })}
-        </svg>
-      )}
+    <div ref={rootRef} role="img" aria-label="บัตรประจำตัวประชาชน" className={`holo-card ${className}`}>
+      <svg className="holo-card-overlay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 500" preserveAspectRatio="none" aria-hidden="true" style={CARD_FONT_STYLES[card.cardFont ?? '']}>
+        <image x="15.8" y="174.67" width="54.4" height="297.67" preserveAspectRatio="none" href={barcode} />
+        <image className={card.photoCode === '1040-02-04221656' ? 'holo-card-portrait-neutral' : undefined} x="624" y="240" width="162" height="202" preserveAspectRatio="xMidYMid slice" href={portrait} />
+        {FIELDS.map((base) => {
+          const f = { ...base, ...card.fieldOverrides?.[base.id] }
+          return (
+            <text key={f.id} x={f.x} y={f.y} fontSize={f.size} fill={f.fill} stroke={f.fill} strokeWidth={f.stroke} data-max-right={f.maxRight}>
+              {fieldText(f, card, address)}
+            </text>
+          )
+        })}
+      </svg>
       {HOLO_ITEMS.map((item, i) => (
         <div
           key={i}
@@ -318,25 +282,9 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
           }}
         >
           <i className="holo-band" />
-          {card.holoMode !== 'plus20' && <i className="holo-sheen" />}
+          <i className="holo-sheen" />
         </div>
       ))}
-      {card.overlayTextMask && (
-        <img
-          src={card.overlayTextMask}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full"
-        />
-      )}
-      {card.overlayImage && (
-        <img
-          src={card.overlayImage}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1] h-full w-full"
-        />
-      )}
     </div>
   )
 }
