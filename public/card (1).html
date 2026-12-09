@@ -79,12 +79,8 @@
 </style>
 
 <style>
-  .viewport{ position:fixed; inset:0; overflow:hidden; display:grid; place-items:center; cursor:grab; touch-action:none; }
-  .viewport.dragging{ cursor:grabbing; }
-  .frame{ flex:none; transform-origin:center center; will-change:auto; }
-  .zoom-ctl{ position:fixed; right:16px; bottom:16px; display:flex; gap:8px; z-index:5; }
-  .zoom-ctl button{ width:40px; height:40px; border-radius:50%; border:1px solid #c3cddd; background:#fff; color:#263a79; font:600 20px/1 system-ui,sans-serif; cursor:pointer; box-shadow:0 2px 8px rgba(40,70,110,.2); }
-  .zoom-ctl button:focus-visible{ outline:2px solid #263a79; outline-offset:2px; }
+  .viewport{ position:fixed; inset:0; overflow:hidden; display:grid; place-items:center; touch-action:none; }
+  .frame{ flex:none; }
 </style>
 </head>
 <body>
@@ -132,57 +128,16 @@
 </div></div>
 </div>
 
-<div class="zoom-ctl">
-  <button type="button" id="zout" aria-label="ซูมออก">&minus;</button>
-  <button type="button" id="zreset" aria-label="รีเซ็ต" style="font-size:12px">1:1</button>
-  <button type="button" id="zin" aria-label="ซูมเข้า">+</button>
-</div>
 <script>
 (function(){
   var vp=document.getElementById('vp'), fr=vp.querySelector('.frame');
-  var MIN=1, MAX=8, z=1, x=0, y=0, base=1;
-  var pts=new Map(), lastDist=0, lastMid=null;
   function fit(){
     // Size the card in layout pixels instead of scaling the 900px card down.
     var width=Math.min(innerWidth*0.94, innerHeight*0.94*(810/500));
     fr.style.width=width+'px';
-    base=1;
   }
-  function clamp(){
-    var w=fr.offsetWidth*z, h=fr.offsetHeight*z;
-    var mx=Math.max(0,(w-innerWidth)/2+40), my=Math.max(0,(h-innerHeight)/2+40);
-    x=Math.max(-mx,Math.min(mx,x)); y=Math.max(-my,Math.min(my,y));
-    if(z<=MIN){x=0;y=0;}
-  }
-  function apply(){
-    clamp();
-    fr.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
-  }
-  function zoomAt(nz,cx,cy){
-    nz=Math.max(MIN,Math.min(MAX,nz));
-    var ox=cx-innerWidth/2, oy=cy-innerHeight/2, k=nz/z;
-    x=ox-(ox-x)*k; y=oy-(oy-y)*k; z=nz; apply();
-  }
-  vp.addEventListener('wheel',function(e){ e.preventDefault(); zoomAt(z*Math.exp(-e.deltaY*0.0015),e.clientX,e.clientY); },{passive:false});
-  vp.addEventListener('pointerdown',function(e){ vp.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); vp.classList.add('dragging'); lastDist=0; lastMid=null; });
-  vp.addEventListener('pointermove',function(e){
-    if(!pts.has(e.pointerId)) return;
-    var p=pts.get(e.pointerId), px=p.x, py=p.y; p.x=e.clientX; p.y=e.clientY;
-    if(pts.size===1){ x+=e.clientX-px; y+=e.clientY-py; apply(); }
-    else if(pts.size===2){
-      var a=Array.from(pts.values()), d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y), mx=(a[0].x+a[1].x)/2, my=(a[0].y+a[1].y)/2;
-      if(lastDist){ x+=mx-lastMid.x; y+=my-lastMid.y; zoomAt(z*d/lastDist,mx,my); }
-      lastDist=d; lastMid={x:mx,y:my};
-    }
-  });
-  function up(e){ pts.delete(e.pointerId); lastDist=0; lastMid=null; if(!pts.size) vp.classList.remove('dragging'); }
-  vp.addEventListener('pointerup',up); vp.addEventListener('pointercancel',up);
-  vp.addEventListener('dblclick',function(e){ if(z>1.01){z=1;x=0;y=0;apply();} else zoomAt(3,e.clientX,e.clientY); });
-  document.getElementById('zin').onclick=function(){ zoomAt(z*1.5,innerWidth/2,innerHeight/2); };
-  document.getElementById('zout').onclick=function(){ zoomAt(z/1.5,innerWidth/2,innerHeight/2); };
-  document.getElementById('zreset').onclick=function(){ z=1;x=0;y=0;apply(); };
-  addEventListener('resize',function(){ fit(); apply(); });
-  fit(); apply();
+  addEventListener('resize',fit);
+  fit();
 
   var card=document.querySelector('.card');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
