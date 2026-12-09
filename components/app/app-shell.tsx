@@ -35,6 +35,7 @@ const civilDocumentProfiles: readonly string[] = ['first', 'eighth', 'tenth']
 const birthCertificateImages: Record<string, string | undefined> = {
   first: '/images/birth-certificate-first.svg',
   sixth: '/images/birth-certificate-sixth.svg',
+  seventh: '/images/birth-certificate-seventh.svg',
   tenth: '/images/birth-certificate-tenth.svg',
   eleventh: '/images/birth-certificate-eleventh.svg',
 }

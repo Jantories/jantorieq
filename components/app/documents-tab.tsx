@@ -59,8 +59,8 @@ export function DocumentsTab({
                 showsLoader={(doc.id === 'house' && !!onOpenHouse) || (doc.id === 'birth' && !!onOpenBirth)}
                 title={doc.title}
                 sub={doc.sub}
-                titleClassName="text-base font-[100] leading-snug text-neutral-900"
-                subClassName="text-sm font-[100] text-neutral-500"
+                titleClassName="text-base font-normal leading-snug text-neutral-900"
+                subClassName="text-sm font-normal text-neutral-500"
                 onClick={() => {
                   if (doc.id === 'idcard') onOpenIdCard()
                   else if (doc.id === 'house' && onOpenHouse) onOpenHouse()
