@@ -152,12 +152,7 @@ function useFlat(isFlipped: boolean) {
     const id = setTimeout(() => setTurning(false), FLIP_SETTLE_MS)
     return () => clearTimeout(id)
   }, [turning, face])
-  // Sets the face with no turn at all. Call it together with the matching state change so the flip is never seen as a turn.
-  const snap = (value: boolean) => {
-    setFace(value)
-    setTurning(false)
-  }
-  return { flat: !turning, snap }
+  return !turning
 }
 
 export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: Props) {
@@ -178,6 +173,29 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
   const viewRef = useRef({ zoom: 1, x: 0, y: 0 })
   const shownRef = useRef({ zoom: 1, x: 0, y: 0 })
   const contentRef = useRef<HTMLDivElement>(null)
+  const preloadFront = Boolean(card.holo && card.htmlFront && !locked)
+  const [readyFrame, setReadyFrame] = useState<HTMLIFrameElement | null>(null)
+
+  useEffect(() => {
+    if (!preloadFront) return
+    const frame = contentRef.current?.querySelector('iframe')
+    if (!frame) return
+    let active = true
+    const checkFrame = async () => {
+      const doc = frame.contentDocument
+      if (!doc || doc.URL === 'about:blank' || doc.readyState !== 'complete') return
+      await doc.fonts.ready
+      if (active && frame.contentDocument === doc) setReadyFrame(frame)
+    }
+    frame.addEventListener('load', checkFrame)
+    void checkFrame()
+    return () => {
+      active = false
+      frame.removeEventListener('load', checkFrame)
+      setReadyFrame(null)
+    }
+  }, [preloadFront])
+
   const frameRef = useRef(0)
   const lastFrameRef = useRef(0)
   const centerRef = useRef({ x: 0, y: 0 })
@@ -187,8 +205,8 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     expandedFlipLockRef.current = now + FLIP_LOCK_MS
     setExpandedFlipped((f) => !f)
   }
-  const { flat: flatMain } = useFlat(flipped)
-  const { flat: flatExpanded, snap: snapExpanded } = useFlat(expandedFlipped)
+  const flatMain = useFlat(flipped)
+  const flatExpanded = useFlat(expandedFlipped)
 
 
   const paintView = (now: number) => {
@@ -238,10 +256,11 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
   const openExpanded = () => {
     cancelAnimationFrame(frameRef.current)
     frameRef.current = 0
+    lastFrameRef.current = 0
+    if (contentRef.current) contentRef.current.style.transform = 'translate(0px, 0px) scale(1)'
     viewRef.current = { zoom: 1, x: 0, y: 0 }
     shownRef.current = { zoom: 1, x: 0, y: 0 }
     setZoomedFlag(false)
-    snapExpanded(false)
     setExpandedFlipped(false)
     expandedFlipLockRef.current = 0
     touchRef.current.moved = false
@@ -400,62 +419,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
 
   return (
     <div className="px-5">
-      <div className="relative aspect-[1.585/1]">
-        <div
-          role={expanded ? 'dialog' : undefined}
-          aria-modal={expanded || undefined}
-          aria-label={expanded ? card.expandLabel : undefined}
-          className={expanded ? 'fixed inset-0 z-50 mx-auto flex max-w-md items-center justify-center overflow-hidden bg-neutral-900/65 touch-none [overscroll-behavior:none]' : undefined}
-          onTouchStart={expanded ? handleExpandedTouchStart : undefined}
-          onTouchMove={expanded ? handleExpandedTouchMove : undefined}
-          onTouchEnd={expanded ? handleExpandedTouchEnd : undefined}
-          onTouchCancel={expanded ? handleExpandedTouchEnd : undefined}
-        >
-          {expanded && (
-            <div className="absolute inset-x-5 top-[max(env(safe-area-inset-top),1.25rem)] z-10 flex justify-between">
-              <button
-                type="button"
-                onClick={() => {
-                  setZoomedFlag(false)
-                  cancelAnimationFrame(frameRef.current)
-                  frameRef.current = 0
-                  lastFrameRef.current = 0
-                  endGesture(0)
-                  if (contentRef.current) contentRef.current.style.transform = ''
-                  snapExpanded(false)
-                  setExpandedFlipped(false)
-                  expandedFlipLockRef.current = 0
-                  setExpanded(false)
-                }}
-                aria-label="ย้อนกลับ"
-                className={glassBtn}
-              >
-                <ChevronLeft className="size-8" strokeWidth={2.5} />
-              </button>
-              <button type="button" onClick={flipExpanded} aria-label="พลิกบัตร" data-no-loader data-card-flip className={glassBtn}>
-                <FlipIcon className="size-7" />
-              </button>
-            </div>
-          )}
-          <div
-            ref={contentRef}
-            className={expanded ? 'relative shrink-0 touch-none' : undefined}
-            style={expanded ? { width: `calc(${CARD_LONG} / ${CARD_RATIO})`, height: CARD_LONG, transformOrigin: 'center' } : undefined}
-          >
-            <div
-              className={expanded ? 'absolute left-1/2 top-1/2' : undefined}
-              style={expanded ? { width: CARD_LONG, transform: 'translate(-50%, -50%) rotate(90deg)' } : undefined}
-            >
-              {renderCard({
-                onTap: expanded ? handleExpandedTap : handleCardTap,
-                hiRes: expanded,
-                isFlipped: expanded ? expandedFlipped : flipped,
-                flat: expanded ? flatExpanded : flatMain,
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
+      {renderCard({ onTap: handleCardTap, isFlipped: flipped, flat: flatMain })}
       <div className="mt-3 flex items-center justify-center gap-4">
         <button type="button" onClick={onOpenInfo} disabled={locked} aria-label={card.infoLabel} data-no-loader className={circleBtn}>
           <PersonIcon className="size-[18px]" />
@@ -475,6 +439,67 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
         </button>
       </div>
 
+      {(expanded || preloadFront) && (
+        <div
+          role="dialog"
+          aria-modal={expanded || undefined}
+          aria-hidden={!expanded}
+          style={{ visibility: expanded ? 'visible' : 'hidden' }}
+          aria-label={card.expandLabel}
+          className="fixed inset-0 z-50 mx-auto flex max-w-md items-center justify-center overflow-hidden bg-neutral-900/65 touch-none [overscroll-behavior:none] [touch-action:none]"
+          onTouchStart={handleExpandedTouchStart}
+          onTouchMove={handleExpandedTouchMove}
+          onTouchEnd={handleExpandedTouchEnd}
+          onTouchCancel={handleExpandedTouchEnd}
+        >
+          <div className="absolute inset-x-5 top-[max(env(safe-area-inset-top),1.25rem)] z-10 flex justify-between">
+            <button
+              type="button"
+              onClick={() => {
+                cancelAnimationFrame(frameRef.current)
+                frameRef.current = 0
+                endGesture(0)
+                setZoomedFlag(false)
+                setExpanded(false)
+              }}
+              aria-label="ย้อนกลับ"
+              className={glassBtn}
+            >
+              <ChevronLeft className="size-8" strokeWidth={2.5} />
+            </button>
+            <button type="button" onClick={flipExpanded} aria-label="พลิกบัตร" data-no-loader data-card-flip className={glassBtn}>
+              <FlipIcon className="size-7" />
+            </button>
+          </div>
+          <div
+            ref={contentRef}
+            className="relative shrink-0 touch-none"
+            style={{
+              // The box has the card's turned, on-screen shape, so its GPU layer holds just the card.
+              width: `calc(${CARD_LONG} / ${CARD_RATIO})`,
+              height: CARD_LONG,
+              transform: 'translate(0px, 0px) scale(1)',
+              opacity: preloadFront && !readyFrame && !expandedFlipped ? 0 : 1,
+              willChange: 'auto',
+              transformOrigin: 'center',
+            }}
+          >
+            {/* The 90deg turn lives inside the box, not on its GPU layer: a layer drawn rotated is resampled and
+                looks soft, while one that only moves and scales stays sharp. */}
+            <div
+              className="absolute left-1/2 top-1/2"
+              style={{ width: CARD_LONG, transform: 'translate(-50%, -50%) rotate(90deg)' }}
+            >
+              {renderCard({
+                onTap: handleExpandedTap,
+                hiRes: true,
+                isFlipped: expandedFlipped,
+                flat: flatExpanded,
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
