@@ -394,59 +394,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
 
   return (
     <div className="px-5">
-      <div className="relative aspect-[1.585/1]">
-        <div
-          role={expanded ? 'dialog' : undefined}
-          aria-modal={expanded || undefined}
-          aria-label={expanded ? card.expandLabel : undefined}
-          className={expanded ? 'fixed inset-0 z-50 mx-auto flex max-w-md items-center justify-center overflow-hidden bg-neutral-900/65 touch-none [overscroll-behavior:none]' : undefined}
-          onTouchStart={expanded ? handleExpandedTouchStart : undefined}
-          onTouchMove={expanded ? handleExpandedTouchMove : undefined}
-          onTouchEnd={expanded ? handleExpandedTouchEnd : undefined}
-          onTouchCancel={expanded ? handleExpandedTouchEnd : undefined}
-        >
-          {expanded && (
-            <div className="absolute inset-x-5 top-[max(env(safe-area-inset-top),1.25rem)] z-10 flex justify-between">
-              <button
-                type="button"
-                onClick={() => {
-                  setZoomedFlag(false)
-                  cancelAnimationFrame(frameRef.current)
-                  frameRef.current = 0
-                  lastFrameRef.current = 0
-                  endGesture(0)
-                  if (contentRef.current) contentRef.current.style.transform = ''
-                  setExpanded(false)
-                }}
-                aria-label="ย้อนกลับ"
-                className={glassBtn}
-              >
-                <ChevronLeft className="size-8" strokeWidth={2.5} />
-              </button>
-              <button type="button" onClick={flipExpanded} aria-label="พลิกบัตร" data-no-loader data-card-flip className={glassBtn}>
-                <FlipIcon className="size-7" />
-              </button>
-            </div>
-          )}
-          <div
-            ref={contentRef}
-            className={expanded ? 'relative shrink-0 touch-none' : undefined}
-            style={expanded ? { width: `calc(${CARD_LONG} / ${CARD_RATIO})`, height: CARD_LONG, transformOrigin: 'center' } : undefined}
-          >
-            <div
-              className={expanded ? 'absolute left-1/2 top-1/2' : undefined}
-              style={expanded ? { width: CARD_LONG, transform: 'translate(-50%, -50%) rotate(90deg)' } : undefined}
-            >
-              {renderCard({
-                onTap: expanded ? handleExpandedTap : handleCardTap,
-                hiRes: expanded,
-                isFlipped: expanded ? expandedFlipped : flipped,
-                flat: expanded ? flatExpanded : flatMain,
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
+      {renderCard({ onTap: handleCardTap, isFlipped: flipped, flat: flatMain })}
       <div className="mt-3 flex items-center justify-center gap-4">
         <button type="button" onClick={onOpenInfo} disabled={locked} aria-label={card.infoLabel} data-no-loader className={circleBtn}>
           <PersonIcon className="size-[18px]" />
@@ -466,6 +414,61 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
         </button>
       </div>
 
+      {expanded && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={card.expandLabel}
+          className="fixed inset-0 z-50 mx-auto flex max-w-md items-center justify-center overflow-hidden bg-neutral-900/65 touch-none [overscroll-behavior:none] [touch-action:none]"
+          onTouchStart={handleExpandedTouchStart}
+          onTouchMove={handleExpandedTouchMove}
+          onTouchEnd={handleExpandedTouchEnd}
+          onTouchCancel={handleExpandedTouchEnd}
+        >
+          <div className="absolute inset-x-5 top-[max(env(safe-area-inset-top),1.25rem)] z-10 flex justify-between">
+            <button
+              type="button"
+              onClick={() => {
+                setZoomedFlag(false)
+                setExpanded(false)
+              }}
+              aria-label="ย้อนกลับ"
+              className={glassBtn}
+            >
+              <ChevronLeft className="size-8" strokeWidth={2.5} />
+            </button>
+            <button type="button" onClick={flipExpanded} aria-label="พลิกบัตร" data-no-loader data-card-flip className={glassBtn}>
+              <FlipIcon className="size-7" />
+            </button>
+          </div>
+          <div
+            ref={contentRef}
+            className="relative shrink-0 touch-none"
+            style={{
+              // The box has the card's turned, on-screen shape, so its GPU layer holds just the card.
+              width: `calc(${CARD_LONG} / ${CARD_RATIO})`,
+              height: CARD_LONG,
+              transform: 'translate(0px, 0px) scale(1)',
+              willChange: 'auto',
+              transformOrigin: 'center',
+            }}
+          >
+            {/* The 90deg turn lives inside the box, not on its GPU layer: a layer drawn rotated is resampled and
+                looks soft, while one that only moves and scales stays sharp. */}
+            <div
+              className="absolute left-1/2 top-1/2"
+              style={{ width: CARD_LONG, transform: 'translate(-50%, -50%) rotate(90deg)' }}
+            >
+              {renderCard({
+                onTap: handleExpandedTap,
+                hiRes: true,
+                isFlipped: expandedFlipped,
+                flat: flatExpanded,
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
