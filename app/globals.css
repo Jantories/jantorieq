@@ -496,6 +496,14 @@ html[data-forced-portrait] .min-h-\[80dvh\] {
   stroke-linejoin: round;
 }
 
+.holo-card-labels {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: url('/images/alpha/card-labels.png') center / 100% 100% no-repeat;
+}
+
 .holo-card-portrait-neutral {
   filter: grayscale(1);
 }

@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { FirstCardFront } from './first-card-front'
 
 export type HoloCardData = {
   number: string
@@ -19,12 +18,12 @@ export type HoloCardData = {
   /** Optional font file for the overlay text (defaults to the shared card font) */
   cardFont?: 'card' | 'eighth'
   /** Per-card position/size tweaks for individual fields, keyed by field id */
-  fieldOverrides?: Readonly<Record<string, Partial<Pick<Field, 'x' | 'y' | 'size' | 'stroke'>>>>
-  /** Draw the front from the supplied card HTML (FirstCardFront) instead of the live-drawn fields below */
-  htmlFront?: boolean
+  fieldOverrides?: Readonly<Record<string, Partial<Pick<Field, 'x' | 'y' | 'size' | 'stroke' | 'fill'>>>>
+  /** Lay the faint printed-label artwork (card-labels.png) over the card, above the holograms */
+  labelsLayer?: boolean
 }
 
-type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'htmlFront'> | 'address1' | 'address2'
+type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'labelsLayer'> | 'address1' | 'address2'
 
 type Field = {
   id: string
@@ -129,11 +128,7 @@ const CARD_FONT_STYLES: Record<string, React.CSSProperties | undefined> = {
 
 type Props = { card: HoloCardData; portrait?: string; barcode?: string; className?: string }
 
-export function HoloIdCard(props: Props) {
-  return props.card.htmlFront ? <FirstCardFront className={props.className} /> : <LiveHoloIdCard {...props} />
-}
-
-function LiveHoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAULT_BARCODE, className = '' }: Props) {
+export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAULT_BARCODE, className = '' }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const address = splitAddress(card.address)
 
@@ -285,6 +280,7 @@ function LiveHoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAULT_B
           <i className="holo-sheen" />
         </div>
       ))}
+      {card.labelsLayer && <div className="holo-card-labels" aria-hidden="true" />}
     </div>
   )
 }
