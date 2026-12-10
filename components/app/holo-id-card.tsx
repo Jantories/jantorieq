@@ -21,9 +21,11 @@ export type HoloCardData = {
   fieldOverrides?: Readonly<Record<string, Partial<Pick<Field, 'x' | 'y' | 'size' | 'stroke' | 'fill'>>>>
   /** Lay the faint printed-label artwork (card-labels.png) over the card, above the holograms */
   labelsLayer?: boolean
+  /** 'plus20' = translucent 325deg rainbow that drifts continuously across the whole card (supplied card HTML) */
+  holoVariant?: 'plus20'
 }
 
-type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'labelsLayer'> | 'address1' | 'address2'
+type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'labelsLayer' | 'holoVariant'> | 'address1' | 'address2'
 
 type Field = {
   id: string
@@ -115,6 +117,13 @@ const HOLD_SECONDS = 3
 const PERIOD = 70
 const FRAME_MS = 32
 
+// plus20: colours cycle in one direction (325deg); phase follows each seal's position so the pattern stays continuous.
+const PLUS_PERIOD = 52.5
+const PLUS_SECONDS = 10
+const PLUS_DX = -0.574
+const PLUS_DY = -0.819
+const PLUS_ASPECT = 500 / 810
+
 const mod = (a: number, n: number) => ((a % n) + n) % n
 const clamp = (v: number) => Math.max(-1, Math.min(1, v))
 
@@ -131,6 +140,7 @@ type Props = { card: HoloCardData; portrait?: string; barcode?: string; classNam
 export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAULT_BARCODE, className = '' }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const address = splitAddress(card.address)
+  const plus = card.holoVariant === 'plus20'
 
   useEffect(() => {
     const root = rootRef.current
@@ -162,6 +172,8 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
 
     const dirs = nodes.map(() => 1)
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let plusBase = 0
+    let plusPainted = false
     let target = 0
     let cur = 0
     let clock = 0
@@ -212,6 +224,19 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
         raf = requestAnimationFrame(frame)
         return
       }
+      if (plus) {
+        if (!reduce) plusBase += (PLUS_PERIOD / PLUS_SECONDS) * dt
+        if (!reduce || !plusPainted) {
+          plusPainted = true
+          nodes.forEach((node, k) => {
+            const it = HOLO_ITEMS[k]
+            const phase = -(it.left * PLUS_DX + it.top * PLUS_ASPECT * PLUS_DY)
+            node.style.setProperty('--o', mod(plusBase + phase, PLUS_PERIOD).toFixed(3) + 'cqw')
+          })
+        }
+        raf = requestAnimationFrame(frame)
+        return
+      }
       let p = 0
       let e = 0
       if (!reduce) {
@@ -248,10 +273,10 @@ export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAUL
       window.removeEventListener('pointermove', onPointer)
       window.removeEventListener('deviceorientation', onTilt)
     }
-  }, [])
+  }, [plus])
 
   return (
-    <div ref={rootRef} role="img" aria-label="บัตรประจำตัวประชาชน" className={`holo-card ${className}`}>
+    <div ref={rootRef} role="img" aria-label="บัตรประจำตัวประชาชน" className={`holo-card ${plus ? 'holo-card-plus ' : ''}${className}`}>
       <svg className="holo-card-overlay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 500" preserveAspectRatio="none" aria-hidden="true" style={CARD_FONT_STYLES[card.cardFont ?? '']}>
         <image x="15.8" y="174.67" width="54.4" height="297.67" preserveAspectRatio="none" href={barcode} />
         <image className={card.photoCode === '1040-02-04221656' ? 'holo-card-portrait-neutral' : undefined} x="624" y="240" width="162" height="202" preserveAspectRatio="xMidYMid slice" href={portrait} />
