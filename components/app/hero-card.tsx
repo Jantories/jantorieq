@@ -174,8 +174,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
   const shownRef = useRef({ zoom: 1, x: 0, y: 0 })
   const contentRef = useRef<HTMLDivElement>(null)
   const preloadFront = Boolean(card.holo && card.htmlFront && !locked)
-  const [readyFrame, setReadyFrame] = useState<HTMLIFrameElement | null>(null)
-
+  const [frontReady, setFrontReady] = useState(false)
   useEffect(() => {
     if (!preloadFront) return
     const frame = contentRef.current?.querySelector('iframe')
@@ -185,28 +184,36 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
       const doc = frame.contentDocument
       if (!doc || doc.URL === 'about:blank' || doc.readyState !== 'complete') return
       await doc.fonts.ready
-      if (active && frame.contentDocument === doc) setReadyFrame(frame)
+      if (active && frame.contentDocument === doc) setFrontReady(true)
     }
     frame.addEventListener('load', checkFrame)
     void checkFrame()
     return () => {
       active = false
       frame.removeEventListener('load', checkFrame)
-      setReadyFrame(null)
+      setFrontReady(false)
     }
   }, [preloadFront])
-
   const frameRef = useRef(0)
   const lastFrameRef = useRef(0)
   const centerRef = useRef({ x: 0, y: 0 })
+  const [expandedTurning, setExpandedTurning] = useState(false)
+  const turnTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => {
+    if (turnTimer.current !== null) clearTimeout(turnTimer.current)
+  }, [])
+
   const flipExpanded = () => {
     const now = performance.now()
     if (now < expandedFlipLockRef.current) return
     expandedFlipLockRef.current = now + FLIP_LOCK_MS
+    setExpandedTurning(true)
     setExpandedFlipped((f) => !f)
+    if (turnTimer.current !== null) clearTimeout(turnTimer.current)
+    turnTimer.current = setTimeout(() => setExpandedTurning(false), FLIP_SETTLE_MS)
   }
   const flatMain = useFlat(flipped)
-  const flatExpanded = useFlat(expandedFlipped)
+  const flatExpanded = !expandedTurning
 
 
   const paintView = (now: number) => {
@@ -261,6 +268,8 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     viewRef.current = { zoom: 1, x: 0, y: 0 }
     shownRef.current = { zoom: 1, x: 0, y: 0 }
     setZoomedFlag(false)
+    if (turnTimer.current !== null) clearTimeout(turnTimer.current)
+    setExpandedTurning(false)
     setExpandedFlipped(false)
     expandedFlipLockRef.current = 0
     touchRef.current.moved = false
@@ -456,6 +465,9 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
             <button
               type="button"
               onClick={() => {
+                if (turnTimer.current !== null) clearTimeout(turnTimer.current)
+                setExpandedTurning(false)
+                setExpandedFlipped(false)
                 cancelAnimationFrame(frameRef.current)
                 frameRef.current = 0
                 endGesture(0)
@@ -479,7 +491,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
               width: `calc(${CARD_LONG} / ${CARD_RATIO})`,
               height: CARD_LONG,
               transform: 'translate(0px, 0px) scale(1)',
-              opacity: preloadFront && !readyFrame && !expandedFlipped ? 0 : 1,
+              opacity: preloadFront && !frontReady && !expandedFlipped ? 0 : 1,
               willChange: 'auto',
               transformOrigin: 'center',
             }}
