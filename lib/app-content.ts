@@ -126,8 +126,9 @@ export const cardProfiles = {
     ...firstCard,
     birthTh: '19 พ.ย. 2549',
     birthEn: '19 Nov. 2006',
-    // Drawn live as SVG, with the positions, sizes and colours taken from the supplied card HTML.
+    // The front is the supplied card HTML (/public/card (1).html), shown as-is by FirstCardFront.
     holo: true as boolean,
+    htmlFront: true as boolean,
     seals: [],
     portrait: '/images/alpha/portrait-first.png',
     address: 'ที่อยู่ 376 ซ.มิตรภาพ 15 ต.ในเมือง อ.เมืองนครราชสีมา\nจ.นครราชสีมา',
