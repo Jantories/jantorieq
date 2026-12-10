@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { FirstCardFront } from './first-card-front'
 
 export type HoloCardData = {
   number: string
@@ -24,11 +23,9 @@ export type HoloCardData = {
   labelsLayer?: boolean
   /** 'plus20' = translucent 325deg rainbow that drifts continuously across the whole card (supplied card HTML) */
   holoVariant?: 'plus20'
-  /** Show the supplied card HTML (FirstCardFront) as-is instead of the live-drawn fields */
-  htmlFront?: boolean
 }
 
-type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'labelsLayer' | 'holoVariant' | 'htmlFront'> | 'address1' | 'address2'
+type FieldKey = Exclude<keyof HoloCardData, 'address' | 'cardFont' | 'fieldOverrides' | 'labelsLayer' | 'holoVariant'> | 'address1' | 'address2'
 
 type Field = {
   id: string
@@ -140,11 +137,7 @@ const CARD_FONT_STYLES: Record<string, React.CSSProperties | undefined> = {
 
 type Props = { card: HoloCardData; portrait?: string; barcode?: string; className?: string }
 
-export function HoloIdCard(props: Props) {
-  return props.card.htmlFront ? <FirstCardFront className={props.className} /> : <LiveHoloIdCard {...props} />
-}
-
-function LiveHoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAULT_BARCODE, className = '' }: Props) {
+export function HoloIdCard({ card, portrait = DEFAULT_PORTRAIT, barcode = DEFAULT_BARCODE, className = '' }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const address = splitAddress(card.address)
   const plus = card.holoVariant === 'plus20'
