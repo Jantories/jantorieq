@@ -132,6 +132,7 @@ export const cardProfiles = {
     portrait: '/images/alpha/portrait-first.png',
     address: 'ที่อยู่ 376 ซ.มิตรภาพ 15 ต.ในเมือง อ.เมืองนครราชสีมา\nจ.นครราชสีมา',
     labelsLayer: true as boolean,
+    holoVariant: 'plus20' as 'plus20' | undefined,
     fieldOverrides: {
       number: { x: 345.1, y: 92.8, size: 42.5, fill: '#111111', stroke: 1.26 },
       'thai-name': { x: 261.9, y: 149, size: 52.5, fill: '#111111', stroke: 1.436 },
