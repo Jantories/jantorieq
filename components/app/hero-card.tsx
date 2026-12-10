@@ -152,7 +152,12 @@ function useFlat(isFlipped: boolean) {
     const id = setTimeout(() => setTurning(false), FLIP_SETTLE_MS)
     return () => clearTimeout(id)
   }, [turning, face])
-  return !turning
+  // Sets the face with no turn at all. Call it together with the matching state change so the flip is never seen as a turn.
+  const snap = (value: boolean) => {
+    setFace(value)
+    setTurning(false)
+  }
+  return { flat: !turning, snap }
 }
 
 export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: Props) {
@@ -182,8 +187,8 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     expandedFlipLockRef.current = now + FLIP_LOCK_MS
     setExpandedFlipped((f) => !f)
   }
-  const flatMain = useFlat(flipped)
-  const flatExpanded = useFlat(expandedFlipped)
+  const { flat: flatMain } = useFlat(flipped)
+  const { flat: flatExpanded, snap: snapExpanded } = useFlat(expandedFlipped)
 
 
   const paintView = (now: number) => {
@@ -236,6 +241,7 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     viewRef.current = { zoom: 1, x: 0, y: 0 }
     shownRef.current = { zoom: 1, x: 0, y: 0 }
     setZoomedFlag(false)
+    snapExpanded(false)
     setExpandedFlipped(false)
     expandedFlipLockRef.current = 0
     touchRef.current.moved = false
@@ -416,6 +422,9 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
                   lastFrameRef.current = 0
                   endGesture(0)
                   if (contentRef.current) contentRef.current.style.transform = ''
+                  snapExpanded(false)
+                  setExpandedFlipped(false)
+                  expandedFlipLockRef.current = 0
                   setExpanded(false)
                 }}
                 aria-label="ย้อนกลับ"
