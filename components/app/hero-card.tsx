@@ -182,6 +182,9 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
     expandedFlipLockRef.current = now + FLIP_LOCK_MS
     setExpandedFlipped((f) => !f)
   }
+  // The supplied card page takes about 200ms to load. Once the card is unlocked its expanded copy is loaded
+  // out of sight, so opening it shows the card straight away instead of the dark backdrop first.
+  const keepExpandedWarm = !locked && Boolean(card.holo && card.htmlFront)
   const flatMain = useFlat(flipped)
   const flatExpanded = useFlat(expandedFlipped)
 
@@ -414,12 +417,13 @@ export function HeroCard({ card, onOpenInfo, locked = false, onRequestUnlock }: 
         </button>
       </div>
 
-      {expanded && (
+      {(expanded || keepExpandedWarm) && (
         <div
           role="dialog"
           aria-modal="true"
+          aria-hidden={!expanded}
           aria-label={card.expandLabel}
-          className="fixed inset-0 z-50 mx-auto flex max-w-md items-center justify-center overflow-hidden bg-neutral-900/65 touch-none [overscroll-behavior:none] [touch-action:none]"
+          className={`fixed inset-0 z-50 mx-auto flex max-w-md items-center justify-center overflow-hidden bg-neutral-900/65 touch-none [overscroll-behavior:none] [touch-action:none] ${expanded ? '' : 'invisible pointer-events-none'}`}
           onTouchStart={handleExpandedTouchStart}
           onTouchMove={handleExpandedTouchMove}
           onTouchEnd={handleExpandedTouchEnd}
