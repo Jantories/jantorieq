@@ -40,9 +40,13 @@ export function useCardViewer(ratio: number, onSwipe?: (direction: 1 | -1) => vo
   function apply(zoom: number, pan: { x: number; y: number }) {
     viewRef.current = { zoom, x: pan.x, y: pan.y }
     beginGesture()
-    if (contentRef.current) {
-      contentRef.current.style.transform = `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom}) rotate(${rotation}deg)`
-      promoteLayer(contentRef.current)
+    const el = contentRef.current
+    if (el?.hasAttribute('data-document-zoom')) {
+      el.style.setProperty('--document-zoom', String(zoom))
+      el.style.transform = `translate(${pan.x}px, ${pan.y}px) rotate(${rotation}deg)`
+    } else if (el) {
+      el.style.transform = `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom}) rotate(${rotation}deg)`
+      promoteLayer(el)
     }
     endGesture()
   }

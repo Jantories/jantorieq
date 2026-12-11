@@ -151,12 +151,13 @@ export function HouseRegistrationScreen({ onBack, imageSrcs }: Props) {
                 aria-hidden={index !== activeIndex}
               >
                 <div
+                  data-document-zoom
                   ref={index === activeIndex ? viewer.contentRef : undefined}
                   className="relative shrink-0 overflow-hidden rounded-[4.5cqw] shadow-xl touch-none"
                   style={{
-                    width: `min(calc(var(--app-h, 100dvh) * 0.78), calc((min(100vw, 28rem) - 2rem) * ${FACE_WIDTH / FACE_HEIGHT}), 40rem)`,
+                    width: `calc(min(calc(var(--app-h, 100dvh) * 0.78), calc((min(100vw, 28rem) - 2rem) * ${FACE_WIDTH / FACE_HEIGHT}), 40rem) * var(--document-zoom, 1))`,
                     aspectRatio: `${FACE_WIDTH} / ${FACE_HEIGHT}`,
-                    transform: 'translate3d(0px, 0px, 0) scale(1) rotate(90deg)',
+                    transform: 'rotate(90deg)',
                     transformOrigin: 'center',
                   }}
                   onClick={handleCardTap}
