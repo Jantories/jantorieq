@@ -10,7 +10,7 @@ const secondStepMs = logoMs + 320
 const fillMs = 210
 const finalStepMs = secondStepMs + fillMs
 const leaveMs = finalStepMs + fillMs
-const entryDuration = 360
+const entryDuration = 420
 
 type Phase = 'logo' | 'page'
 
