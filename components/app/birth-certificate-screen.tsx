@@ -110,12 +110,13 @@ export function BirthCertificateScreen({ onBack, imageSrc = DEFAULT_IMAGE_SRC }:
           </button>
 
           <div
+            data-document-zoom
             ref={viewer.contentRef}
             className="relative shrink-0 overflow-hidden rounded-sm shadow-xl touch-none"
             style={{
-              width: `min(calc(var(--app-h, 100dvh) * 0.82 * ${RATIO}), calc(min(100vw, 28rem) - 2rem))`,
+              width: `calc(min(calc(var(--app-h, 100dvh) * 0.82 * ${RATIO}), calc(min(100vw, 28rem) - 2rem)) * var(--document-zoom, 1))`,
               aspectRatio: `${IMAGE_WIDTH} / ${IMAGE_HEIGHT}`,
-              transform: 'translate3d(0px, 0px, 0) scale(1) rotate(0deg)',
+              transform: 'rotate(0deg)',
               transformOrigin: 'center',
             }}
             onClick={handleCardTap}
