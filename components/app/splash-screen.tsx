@@ -34,17 +34,6 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       onDone()
       return
     }
-    // Keep the preview the size of one screen even when the home page scrolls.
-    const oldHeight = shell.style.height
-    shell.style.height = getComputedStyle(shell).minHeight
-    const menuBox = shell.getBoundingClientRect()
-    const sheetBox = sheet.getBoundingClientRect()
-    const menuCenterX = menuBox.left + menuBox.width / 2
-    const menuCenterY = menuBox.top + menuBox.height / 2
-    const startX = sheetBox.right - menuCenterX
-    const startY = sheetBox.bottom - menuCenterY
-    const centerX = startX - sheetBox.width / 2
-    const centerY = startY - sheetBox.height / 2
     const oldZ = shell.style.zIndex
     const oldInert = shell.inert
     shell.style.zIndex = '101'
@@ -61,21 +50,14 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       { transform: 'translate(0, -18%) scale(1)' },
     ], options)
     const home = shell.animate([
-      { transform: `translate(${startX}px, ${startY}px) scale(0)` },
-      {
-        transform: `translate(${centerX}px, ${centerY}px) scale(0.72)`,
-        offset: 0.48,
-        easing: 'cubic-bezier(.28,.55,.42,1)',
-      },
-      // At 82% size, moving up 9% puts the top edge in its final position.
-      { transform: 'translate(0, -9%) scale(0.82)', offset: 0.84, easing: 'ease-out' },
-      { transform: 'translate(0, 0) scale(1)' },
+      { transform: 'translateY(100dvh)' },
+      { transform: 'translateY(70dvh)', offset: 0.40, easing: 'cubic-bezier(.2,.7,.3,1)' },
+      { transform: 'translateY(0)' },
     ], options)
     home.onfinish = onDone
     return () => {
       home.onfinish = null
       for (const animation of [slide, white, home]) animation.cancel()
-      shell.style.height = oldHeight
       shell.style.zIndex = oldZ
       shell.inert = oldInert
     }
