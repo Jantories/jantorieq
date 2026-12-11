@@ -7,7 +7,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 const logoMs = 250
 const firstStepMs = logoMs + 350
 const secondStepMs = logoMs + 1500
-const leaveMs = logoMs + 2800
+const finalFillMs = 900
+const finalStepMs = secondStepMs + 1000
+const leaveMs = finalStepMs + finalFillMs
 const entryDuration = 1500
 
 type Phase = 'logo' | 'page'
@@ -45,14 +47,13 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       { transform: 'translateX(-30%)' },
     ], options)
     const white = sheet.animate([
-      { transform: 'translate(100%, 100%) scale(0.45)' },
-      { transform: 'translate(100%, 100%) scale(0.45)', offset: 0.12 },
+      { transform: 'translate(50%, 50%) scale(0)' },
       { transform: 'translate(0, 0) scale(0.92)', offset: 0.48, easing: 'ease-out' },
       { transform: 'translate(0, -18%) scale(1)' },
     ], options)
     const home = shell.animate([
-      { transform: 'translateY(105dvh)' },
-      { transform: 'translateY(105dvh)', offset: 0.45, easing: 'cubic-bezier(.24,.62,.3,1)' },
+      { transform: 'translateY(100dvh)', easing: 'cubic-bezier(.3,.1,.7,1)' },
+      { transform: 'translateY(78dvh)', offset: 0.48, easing: 'cubic-bezier(.28,.6,.3,1)' },
       { transform: 'translateY(0)' },
     ], options)
     home.onfinish = onDone
@@ -69,6 +70,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       window.setTimeout(() => setPhase('page'), logoMs),
       window.setTimeout(() => setProgress(15), firstStepMs),
       window.setTimeout(() => setProgress(50), secondStepMs),
+      window.setTimeout(() => setProgress(88), finalStepMs),
       window.setTimeout(() => setLeaving(true), leaveMs),
     ]
     return () => timers.forEach((id) => window.clearTimeout(id))
@@ -82,47 +84,47 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       className="fixed inset-0 z-[100] overflow-hidden bg-[#23242f]"
     >
       <div data-loading className={`absolute inset-0 flex items-center justify-center ${phase === 'logo' ? 'bg-white' : 'bg-[#23242f]'}`}>
-        <span className="sr-only">กำลังโหลด</span>
+      <span className="sr-only">กำลังโหลด</span>
+
+      <div
+        className={`relative aspect-[846/1848] [container-type:inline-size] ${phase === 'logo' ? 'invisible' : ''}`}
+        style={{ width: 'min(100vw, calc(100dvh * 0.4578))' }}
+      >
+        <Image
+          src="/splash/background.webp"
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 500px) 430px, 100vw"
+          className="object-cover"
+        />
 
         <div
-          className={`relative aspect-[846/1848] [container-type:inline-size] ${phase === 'logo' ? 'invisible' : ''}`}
-          style={{ width: 'min(100vw, calc(100dvh * 0.4578))' }}
+          className="absolute left-[29.2cqw] top-[122.7cqw] h-[1.45cqw] w-[41.8cqw] overflow-hidden rounded-full bg-black"
+          aria-hidden
         >
-          <Image
-            src="/splash/background.webp"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 500px) 430px, 100vw"
-            className="object-cover"
-          />
-
           <div
-            className="absolute left-[29.2cqw] top-[122.7cqw] h-[1.45cqw] w-[41.8cqw] overflow-hidden rounded-full bg-black"
-            aria-hidden
-          >
-            <div
-              className="h-full rounded-full bg-[#c1c3de]"
-              style={{
-                width: `${progress}%`,
-                transitionProperty: 'width',
-                transitionDuration: progress === 50 ? '1000ms' : '400ms',
-                transitionTimingFunction: progress === 50 ? 'ease-in-out' : 'ease-out',
-              }}
-            />
-          </div>
-        </div>
-
-        {phase === 'logo' && (
-          <Image
-            src="/app-icon/icon-512.png"
-            alt="ThaID"
-            width={512}
-            height={512}
-            priority
-            className="absolute w-[min(32vw,calc(100dvh*0.15))]"
+            className="h-full rounded-full bg-[#c1c3de]"
+            style={{
+              width: `${progress}%`,
+              transitionProperty: 'width',
+              transitionDuration: progress === 88 ? `${finalFillMs}ms` : progress === 50 ? '1000ms' : '400ms',
+              transitionTimingFunction: progress === 50 ? 'ease-in-out' : 'ease-out',
+            }}
           />
-        )}
+        </div>
+      </div>
+
+      {phase === 'logo' && (
+        <Image
+          src="/app-icon/icon-512.png"
+          alt="ThaID"
+          width={512}
+          height={512}
+          priority
+          className="absolute w-[min(32vw,calc(100dvh*0.15))]"
+        />
+      )}
       </div>
       {leaving && <div data-sheet aria-hidden="true" className="absolute inset-0 bg-white" />}
     </div>
