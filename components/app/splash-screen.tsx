@@ -4,13 +4,11 @@ import Image from 'next/image'
 import { createPortal } from 'react-dom'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-const logoMs = 150
-const firstStepMs = logoMs + 100
-const secondStepMs = logoMs + 320
-const fillMs = 210
-const finalStepMs = secondStepMs + fillMs
-const leaveMs = finalStepMs + fillMs
-const entryDuration = 420
+const logoMs = 250
+const firstStepMs = logoMs + 350
+const secondStepMs = logoMs + 1500
+const leaveMs = logoMs + 2800
+const entryDuration = 1500
 
 type Phase = 'logo' | 'page'
 
@@ -47,13 +45,14 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       { transform: 'translateX(-30%)' },
     ], options)
     const white = sheet.animate([
-      { transform: 'translate(50%, 50%) scale(0)' },
+      { transform: 'translate(100%, 100%) scale(0.45)' },
+      { transform: 'translate(100%, 100%) scale(0.45)', offset: 0.12 },
       { transform: 'translate(0, 0) scale(0.92)', offset: 0.48, easing: 'ease-out' },
       { transform: 'translate(0, -18%) scale(1)' },
     ], options)
     const home = shell.animate([
-      { transform: 'translateY(100dvh)' },
-      { transform: 'translateY(70dvh)', offset: 0.40, easing: 'cubic-bezier(.2,.7,.3,1)' },
+      { transform: 'translateY(105dvh)' },
+      { transform: 'translateY(105dvh)', offset: 0.45, easing: 'cubic-bezier(.24,.62,.3,1)' },
       { transform: 'translateY(0)' },
     ], options)
     home.onfinish = onDone
@@ -70,7 +69,6 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       window.setTimeout(() => setPhase('page'), logoMs),
       window.setTimeout(() => setProgress(15), firstStepMs),
       window.setTimeout(() => setProgress(50), secondStepMs),
-      window.setTimeout(() => setProgress(90), finalStepMs),
       window.setTimeout(() => setLeaving(true), leaveMs),
     ]
     return () => timers.forEach((id) => window.clearTimeout(id))
@@ -108,7 +106,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
             style={{
               width: `${progress}%`,
               transitionProperty: 'width',
-              transitionDuration: `${fillMs}ms`,
+              transitionDuration: progress === 50 ? '1000ms' : '400ms',
               transitionTimingFunction: progress === 50 ? 'ease-in-out' : 'ease-out',
             }}
           />
