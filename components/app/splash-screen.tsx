@@ -4,13 +4,11 @@ import Image from 'next/image'
 import { createPortal } from 'react-dom'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-const logoMs = 150
+const logoMs = 250
 const firstStepMs = logoMs + 350
 const secondStepMs = logoMs + 1500
-const fillMs = 210
 const leaveMs = logoMs + 2800
-const finalStepMs = leaveMs - fillMs
-const entryDuration = 500
+const entryDuration = 600
 
 type Phase = 'logo' | 'page'
 
@@ -69,8 +67,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
     const timers = [
       window.setTimeout(() => setPhase('page'), logoMs),
       window.setTimeout(() => setProgress(15), firstStepMs),
-      window.setTimeout(() => setProgress(50), secondStepMs),
-      window.setTimeout(() => setProgress(90), finalStepMs),
+      window.setTimeout(() => setProgress(90), secondStepMs),
       window.setTimeout(() => setLeaving(true), leaveMs),
     ]
     return () => timers.forEach((id) => window.clearTimeout(id))
@@ -108,8 +105,8 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
             style={{
               width: `${progress}%`,
               transitionProperty: 'width',
-              transitionDuration: `${fillMs}ms`,
-              transitionTimingFunction: progress === 50 ? 'ease-in-out' : 'ease-out',
+              transitionDuration: progress === 90 ? '1000ms' : '400ms',
+              transitionTimingFunction: progress === 90 ? 'ease-in-out' : 'ease-out',
             }}
           />
         </div>
