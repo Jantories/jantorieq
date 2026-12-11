@@ -7,7 +7,8 @@ const logoMs = 250
 const firstStepMs = logoMs + 350
 const secondStepMs = logoMs + 1500
 const leaveMs = logoMs + 2800
-const doneMs = logoMs + 3000
+const revealMs = 360
+const doneMs = leaveMs + revealMs
 
 type Phase = 'logo' | 'page'
 
@@ -30,11 +31,22 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
   return (
     <div
       role="status"
+      data-leaving={leaving}
       aria-live="polite"
-      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden transition-opacity duration-200 ease-out ${
-        leaving ? 'opacity-0' : 'opacity-100'
-      } ${phase === 'logo' ? 'bg-white' : 'bg-[#23242f]'}`}
+      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden ${phase === 'logo' ? 'bg-white' : 'bg-[#23242f]'}`}
     >
+      <style jsx>{`
+        div[role='status'] {
+          clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 100% 100%, 0 100%);
+          transition: clip-path ${revealMs}ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        div[role='status'][data-leaving='true'] {
+          clip-path: polygon(0 0, 100% 0, 100% 0, 0 0, 0 100%, 0 100%);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          div[role='status'] { transition: none; }
+        }
+      `}</style>
       <span className="sr-only">กำลังโหลด</span>
 
       <div
