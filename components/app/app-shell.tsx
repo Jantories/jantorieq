@@ -206,6 +206,8 @@ export function AppShell() {
   const activeCard = cardProfiles[authenticatedAs]
   const activeCardInfo = cardInfoProfiles[authenticatedAs]
 
+  const homeVisible = tab === 'home' && !screen
+
   function renderContent() {
     if (screen === 'notifications') return <NotificationsScreen onBack={() => setScreen(null)} />
     if (screen === 'cardInfo') return <CardInfoScreen cardInfo={activeCardInfo} onBack={() => setScreen(null)} />
@@ -227,34 +229,7 @@ export function AppShell() {
     }
     if (tab === 'history') return <HistoryTab onAction={notify} />
     if (tab === 'settings') return <SettingsTab onAction={notify} onLogout={openLogout} />
-    return (
-      <main className="flex-1 pb-28">
-        <div className="sticky top-0 z-20 bg-brand pb-4 pt-[max(env(safe-area-inset-top),0.75rem)]">
-          <AppHeader profile={activeProfile} onAction={notify} onNotifications={() => setScreen('notifications')} onLogout={openLogout} />
-        </div>
-        <div className="bg-white">
-        <div ref={pull.ref} className="relative">
-          <section className="bg-brand pb-9">
-            <HeroCard card={activeCard} locked={!cardUnlocked} onRequestUnlock={requestPin} onOpenInfo={() => (cardUnlocked ? setScreen('cardInfo') : requestPin())} />
-          </section>
-          <div className="-mt-6 rounded-t-[2rem] bg-white pt-5">
-            <ServiceMenu
-              onOpenCheck={() => setScreen('checkRequests')}
-              onOpenCertify={() => setScreen('certify')}
-              onOpenMove={() => setScreen('move')}
-            />
-            <BannerCarousel onAction={notify} />
-            <Announcements
-              onOpen={(index) => {
-                setAnnouncementIndex(index)
-                setScreen('announcement')
-              }}
-            />
-          </div>
-        </div>
-        </div>
-      </main>
-    )
+    return null
   }
 
   return (
@@ -263,6 +238,32 @@ export function AppShell() {
         onClickCapture={guardLockedClick}
         className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col overflow-clip rounded-none bg-white sm:min-h-[calc(100dvh-1rem)] sm:rounded-[2.75rem]"
       >
+        <main key={authenticatedAs} hidden={!homeVisible} className={homeVisible ? "flex-1 pb-28" : "hidden"}>
+          <div className="sticky top-0 z-20 bg-brand pb-4 pt-[max(env(safe-area-inset-top),0.75rem)]">
+            <AppHeader profile={activeProfile} onAction={notify} onNotifications={() => setScreen('notifications')} onLogout={openLogout} />
+          </div>
+          <div className="bg-white">
+          <div ref={pull.ref} className="relative">
+            <section className="bg-brand pb-9">
+              <HeroCard card={activeCard} locked={!cardUnlocked} onRequestUnlock={requestPin} onOpenInfo={() => (cardUnlocked ? setScreen('cardInfo') : requestPin())} />
+            </section>
+            <div className="-mt-6 rounded-t-[2rem] bg-white pt-5">
+              <ServiceMenu
+                onOpenCheck={() => setScreen('checkRequests')}
+                onOpenCertify={() => setScreen('certify')}
+                onOpenMove={() => setScreen('move')}
+              />
+              <BannerCarousel onAction={notify} />
+              <Announcements
+                onOpen={(index) => {
+                  setAnnouncementIndex(index)
+                  setScreen('announcement')
+                }}
+              />
+            </div>
+          </div>
+          </div>
+        </main>
         {renderContent()}
 
         <button
