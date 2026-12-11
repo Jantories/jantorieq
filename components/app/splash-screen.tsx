@@ -5,18 +5,13 @@ import { createPortal } from 'react-dom'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 const logoMs = 150
-const firstStepMs = logoMs + 350
-const secondStepMs = logoMs + 1500
-const fillMs = 210
-const leaveMs = logoMs + 2800
-const finalStepMs = leaveMs - fillMs
-const entryDuration = 500
+const loadingMs = 2800
+const entryDuration = 600
 
 type Phase = 'logo' | 'page'
 
 export function SplashScreen({ onDone }: { onDone: () => void }) {
   const [phase, setPhase] = useState<Phase>('logo')
-  const [progress, setProgress] = useState(0)
   const [leaving, setLeaving] = useState(false)
 
   const splashRef = useRef<HTMLDivElement>(null)
@@ -66,15 +61,15 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
   }, [leaving, onDone])
 
   useEffect(() => {
-    const timers = [
-      window.setTimeout(() => setPhase('page'), logoMs),
-      window.setTimeout(() => setProgress(15), firstStepMs),
-      window.setTimeout(() => setProgress(50), secondStepMs),
-      window.setTimeout(() => setProgress(90), finalStepMs),
-      window.setTimeout(() => setLeaving(true), leaveMs),
-    ]
-    return () => timers.forEach((id) => window.clearTimeout(id))
-  }, [onDone])
+    const timer = window.setTimeout(() => setPhase('page'), logoMs)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    if (phase !== 'page') return
+    const timer = window.setTimeout(() => setLeaving(true), loadingMs)
+    return () => window.clearTimeout(timer)
+  }, [phase])
 
   const screen = (
     <div
@@ -106,10 +101,10 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
           <div
             className="h-full rounded-full bg-[#c1c3de]"
             style={{
-              width: `${progress}%`,
-              transitionProperty: 'width',
-              transitionDuration: `${fillMs}ms`,
-              transitionTimingFunction: progress === 50 ? 'ease-in-out' : 'ease-out',
+              width: '90%',
+              transformOrigin: 'left center',
+              transform: phase === 'logo' ? 'scaleX(0)' : 'scaleX(1)',
+              transition: `transform ${loadingMs}ms linear`,
             }}
           />
         </div>
