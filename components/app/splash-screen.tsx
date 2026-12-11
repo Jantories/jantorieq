@@ -4,14 +4,17 @@ import Image from 'next/image'
 import { createPortal } from 'react-dom'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-const logoMs = 150
-const loadingMs = 2800
+const logoMs = 250
+const firstStepMs = logoMs + 350
+const secondStepMs = logoMs + 1500
+const leaveMs = logoMs + 2800
 const entryDuration = 600
 
 type Phase = 'logo' | 'page'
 
 export function SplashScreen({ onDone }: { onDone: () => void }) {
   const [phase, setPhase] = useState<Phase>('logo')
+  const [progress, setProgress] = useState(0)
   const [leaving, setLeaving] = useState(false)
 
   const splashRef = useRef<HTMLDivElement>(null)
@@ -61,15 +64,14 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
   }, [leaving, onDone])
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setPhase('page'), logoMs)
-    return () => window.clearTimeout(timer)
-  }, [])
-
-  useEffect(() => {
-    if (phase !== 'page') return
-    const timer = window.setTimeout(() => setLeaving(true), loadingMs)
-    return () => window.clearTimeout(timer)
-  }, [phase])
+    const timers = [
+      window.setTimeout(() => setPhase('page'), logoMs),
+      window.setTimeout(() => setProgress(15), firstStepMs),
+      window.setTimeout(() => setProgress(90), secondStepMs),
+      window.setTimeout(() => setLeaving(true), leaveMs),
+    ]
+    return () => timers.forEach((id) => window.clearTimeout(id))
+  }, [onDone])
 
   const screen = (
     <div
@@ -101,10 +103,10 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
           <div
             className="h-full rounded-full bg-[#c1c3de]"
             style={{
-              width: '90%',
-              transformOrigin: 'left center',
-              transform: phase === 'logo' ? 'scaleX(0)' : 'scaleX(1)',
-              transition: `transform ${loadingMs}ms linear`,
+              width: `${progress}%`,
+              transitionProperty: 'width',
+              transitionDuration: progress === 90 ? '1000ms' : '400ms',
+              transitionTimingFunction: progress === 90 ? 'ease-in-out' : 'ease-out',
             }}
           />
         </div>
