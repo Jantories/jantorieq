@@ -8,7 +8,8 @@ const logoMs = 250
 const firstStepMs = logoMs + 350
 const secondStepMs = logoMs + 1500
 const leaveMs = logoMs + 2800
-const entryDuration = 600
+const loadingSlideDuration = 600 // หน้าโหลดสีดำเลื่อนออก (จากไฟล์ 90pct-600ms)
+const entryDuration = 1350 // แผ่นขาว + หน้าแอป (จากไฟล์ slide 1500 เร็วขึ้น 150 ms)
 
 type Phase = 'logo' | 'page'
 
@@ -36,23 +37,31 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
     }
     const oldZ = shell.style.zIndex
     const oldInert = shell.inert
+    const oldOrigin = shell.style.transformOrigin
+    // ให้หน้าแอปใช้มุมขวาล่างและจุดหมุนเดียวกับแผ่นขาวเป๊ะๆ (วัดจากขนาดแผ่นขาว)
+    const sheetBox = sheet.getBoundingClientRect()
+    const shellBox = shell.getBoundingClientRect()
+    const fromCorner = `translate(${sheetBox.width}px, ${sheetBox.height}px) scale(0.45)`
     shell.style.zIndex = '101'
     shell.inert = true
+    shell.style.transformOrigin = `${sheetBox.left + sheetBox.width / 2 - shellBox.left}px ${sheetBox.top + sheetBox.height / 2 - shellBox.top}px`
+    const loadingOptions: KeyframeAnimationOptions = { duration: loadingSlideDuration, fill: 'both' }
     const options: KeyframeAnimationOptions = { duration: entryDuration, fill: 'both' }
     const slide = loading.animate([
       { transform: 'translateX(0)' },
       { transform: 'translateX(-30%)', offset: 0.28 },
       { transform: 'translateX(-30%)' },
-    ], options)
+    ], loadingOptions)
     const white = sheet.animate([
-      { transform: 'translate(50%, 50%) scale(0)' },
+      { transform: 'translate(100%, 100%) scale(0.45)' },
       { transform: 'translate(0, 0) scale(0.92)', offset: 0.48, easing: 'ease-out' },
       { transform: 'translate(0, -18%) scale(1)' },
     ], options)
     const home = shell.animate([
-      { transform: 'translateY(100dvh)' },
-      { transform: 'translateY(70dvh)', offset: 0.40, easing: 'cubic-bezier(.2,.7,.3,1)' },
-      { transform: 'translateY(0)' },
+      { transform: fromCorner },
+      { transform: fromCorner, offset: 0.45 },
+      { transform: 'translate(0, 0) scale(0.92)', offset: 0.675, easing: 'ease-out' },
+      { transform: 'translate(0, 0) scale(1)' },
     ], options)
     home.onfinish = onDone
     return () => {
@@ -60,6 +69,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       for (const animation of [slide, white, home]) animation.cancel()
       shell.style.zIndex = oldZ
       shell.inert = oldInert
+      shell.style.transformOrigin = oldOrigin
     }
   }, [leaving, onDone])
 
