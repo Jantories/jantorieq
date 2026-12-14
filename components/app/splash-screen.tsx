@@ -43,14 +43,11 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
     }
     const oldZ = shell.style.zIndex
     const oldInert = shell.inert
-    const oldOrigin = shell.style.transformOrigin
     // กรอบขาว (เต็มจอ) และหน้าแอป วัดก่อนเริ่มเคลื่อน
     const frame = sheet.getBoundingClientRect()
     const app = shell.getBoundingClientRect()
     shell.style.zIndex = '101'
     shell.inert = true
-    // จุดหมุนของหน้าแอป = จุดกลางกรอบขาว ทั้งก้อนจึงขยายจากจุดเดียวกัน
-    shell.style.transformOrigin = `${frame.left + frame.width / 2 - app.left}px ${frame.top + frame.height / 2 - app.top}px`
 
     const loadingOptions: KeyframeAnimationOptions = { duration: loadingSlideDuration, fill: 'both' }
     const options: KeyframeAnimationOptions = { duration: entryDuration, fill: 'both' }
@@ -62,12 +59,11 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       { transform: 'translateX(-30%)' },
     ], loadingOptions)
 
-    // 2) Precompose (พื้นขาว + หน้าแอป) เลื่อนจากมุมขวาล่าง ขยายขึ้นจนเต็มจอ
+    // 2) Precompose (พื้นขาว + หน้าแอป) ขนาดเต็มจอตั้งแต่แรก เลื่อนเข้ามาจากมุมขวาล่าง (ไม่ย่อ/ขยาย)
     //    ใช้ keyframes ชุดเดียวกันทั้งพื้นขาวและหน้าแอป จึงเคลื่อนเป็นก้อนเดียวกันเป๊ะๆ
     const group: Keyframe[] = [
-      { translate: `${frame.width / 2}px ${frame.height / 2}px`, scale: '0' },
-      { translate: '0px 0px', scale: '0.92', offset: 0.48, easing: 'ease-out' },
-      { translate: '0px 0px', scale: '1' },
+      { translate: `${frame.width}px ${frame.height}px`, easing: 'cubic-bezier(.24,.62,.3,1)' },
+      { translate: '0px 0px' },
     ]
     const white = sheet.animate(group, options)
     const appGroup = shell.animate(group, options)
@@ -97,10 +93,8 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
         { filter: blur(0) },
       ], loadingOptions),
       sheet.animate([
-        { filter: blur(0) },
-        { filter: blur(1), offset: 0.08 },
-        { filter: blur(1), offset: 0.4 },
-        { filter: blur(0), offset: 0.7 },
+        { filter: blur(1), easing: 'ease-out' },
+        { filter: blur(0), offset: 0.6 },
         { filter: blur(0) },
       ], options),
       shell.animate([
@@ -117,7 +111,6 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       for (const animation of [slide, white, appGroup, rise, ...blurs]) animation.cancel()
       shell.style.zIndex = oldZ
       shell.inert = oldInert
-      shell.style.transformOrigin = oldOrigin
     }
   }, [leaving, onDone])
 
