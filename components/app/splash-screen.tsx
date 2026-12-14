@@ -8,8 +8,9 @@ const logoMs = 250
 const firstStepMs = logoMs + 350
 const secondStepMs = logoMs + 1500
 const leaveMs = logoMs + 2800
-const loadingSlideDuration = 600 // หน้าโหลดสีดำเลื่อนออก (จากไฟล์ 90pct-600ms)
-const entryDuration = 1350 // แผ่นขาว + หน้าแอป (จากไฟล์ slide 1500 เร็วขึ้น 150 ms)
+const loadingSlideDuration = 600 // หน้าดำเลื่อนไปซ้าย (เลื่อนเสร็จที่ 28% = 168 ms)
+const entryDuration = 900 // ก้อนพื้นขาว + หน้าแอป: ตั้งแต่เริ่มจนหน้าแอปเต็มจอ
+const appRiseStart = 0.2 // หน้าแอปเริ่มเลื่อนขึ้นในกรอบขาว (0.2 x 900 = 180 ms)
 
 type Phase = 'logo' | 'page'
 
@@ -31,42 +32,63 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
     const splash = splashRef.current
     const loading = splash?.querySelector<HTMLElement>('[data-loading]')
     const sheet = splash?.querySelector<HTMLElement>('[data-sheet]')
-    if (!shell || !sheet || !loading || !shell.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      !shell || !sheet || !loading || !shell.animate ||
+      !CSS.supports('translate', '0px') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       onDone()
       return
     }
     const oldZ = shell.style.zIndex
     const oldInert = shell.inert
     const oldOrigin = shell.style.transformOrigin
-    // ให้หน้าแอปใช้มุมขวาล่างและจุดหมุนเดียวกับแผ่นขาวเป๊ะๆ (วัดจากขนาดแผ่นขาว)
-    const sheetBox = sheet.getBoundingClientRect()
-    const shellBox = shell.getBoundingClientRect()
-    const fromCorner = `translate(${sheetBox.width}px, ${sheetBox.height}px) scale(0.45)`
+    // กรอบขาว (เต็มจอ) และหน้าแอป วัดก่อนเริ่มเคลื่อน
+    const frame = sheet.getBoundingClientRect()
+    const app = shell.getBoundingClientRect()
     shell.style.zIndex = '101'
     shell.inert = true
-    shell.style.transformOrigin = `${sheetBox.left + sheetBox.width / 2 - shellBox.left}px ${sheetBox.top + sheetBox.height / 2 - shellBox.top}px`
+    // จุดหมุนของหน้าแอป = จุดกลางกรอบขาว ทั้งก้อนจึงขยายจากจุดเดียวกัน
+    shell.style.transformOrigin = `${frame.left + frame.width / 2 - app.left}px ${frame.top + frame.height / 2 - app.top}px`
+
     const loadingOptions: KeyframeAnimationOptions = { duration: loadingSlideDuration, fill: 'both' }
     const options: KeyframeAnimationOptions = { duration: entryDuration, fill: 'both' }
+
+    // 1) หน้าดำเลื่อนไปทางซ้าย
     const slide = loading.animate([
       { transform: 'translateX(0)' },
       { transform: 'translateX(-30%)', offset: 0.28 },
       { transform: 'translateX(-30%)' },
     ], loadingOptions)
-    const white = sheet.animate([
-      { transform: 'translate(100%, 100%) scale(0.45)' },
-      { transform: 'translate(0, 0) scale(0.92)', offset: 0.48, easing: 'ease-out' },
-      { transform: 'translate(0, -18%) scale(1)' },
+
+    // 2) Precompose (พื้นขาว + หน้าแอป) เลื่อนจากมุมขวาล่าง ขยายขึ้นจนเต็มจอ
+    //    ใช้ keyframes ชุดเดียวกันทั้งพื้นขาวและหน้าแอป จึงเคลื่อนเป็นก้อนเดียวกันเป๊ะๆ
+    const group: Keyframe[] = [
+      { translate: `${frame.width / 2}px ${frame.height / 2}px`, scale: '0' },
+      { translate: '0px 0px', scale: '0.92', offset: 0.48, easing: 'ease-out' },
+      { translate: '0px 0px', scale: '1' },
+    ]
+    const white = sheet.animate(group, options)
+    const appGroup = shell.animate(group, options)
+
+    // 3) หน้าแอปเลื่อนจากล่างขึ้นบนภายในกรอบขาว (ส่วนที่อยู่นอกกรอบถูกซ่อน)
+    const clip = (y: number) => {
+      const top = Math.max(0, frame.top - app.top - y)
+      const right = Math.max(0, app.right - frame.right)
+      const bottom = Math.max(0, app.bottom - frame.bottom + y)
+      const left = Math.max(0, frame.left - app.left)
+      return `inset(${top}px ${right}px ${bottom}px ${left}px)`
+    }
+    const rise = shell.animate([
+      { transform: `translateY(${frame.height}px)`, clipPath: clip(frame.height) },
+      { transform: `translateY(${frame.height}px)`, clipPath: clip(frame.height), offset: appRiseStart, easing: 'cubic-bezier(.24,.62,.3,1)' },
+      { transform: 'translateY(0px)', clipPath: clip(0) },
     ], options)
-    const home = shell.animate([
-      { transform: fromCorner },
-      { transform: fromCorner, offset: 0.45 },
-      { transform: 'translate(0, 0) scale(0.92)', offset: 0.675, easing: 'ease-out' },
-      { transform: 'translate(0, 0) scale(1)' },
-    ], options)
-    home.onfinish = onDone
+    rise.onfinish = onDone
+
     return () => {
-      home.onfinish = null
-      for (const animation of [slide, white, home]) animation.cancel()
+      rise.onfinish = null
+      for (const animation of [slide, white, appGroup, rise]) animation.cancel()
       shell.style.zIndex = oldZ
       shell.inert = oldInert
       shell.style.transformOrigin = oldOrigin
@@ -88,7 +110,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
       ref={splashRef}
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-[100] overflow-hidden bg-[#23242f]"
+      className="fixed inset-0 z-[100] overflow-hidden bg-[#000000]"
     >
       <div data-loading className={`absolute inset-0 flex items-center justify-center ${phase === 'logo' ? 'bg-white' : 'bg-[#23242f]'}`}>
       <span className="sr-only">กำลังโหลด</span>
