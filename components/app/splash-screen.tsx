@@ -9,8 +9,8 @@ const firstStepMs = logoMs + 350
 const secondStepMs = logoMs + 1500
 const leaveMs = logoMs + 2800
 const loadingSlideDuration = 600 // หน้าดำเลื่อนไปซ้าย (เลื่อนเสร็จที่ 28% = 168 ms)
-const entryDuration = 670 // ก้อนพื้นขาว + หน้าแอป: ตั้งแต่เริ่มจนหน้าแอปเต็มจอ
-const appRiseStart = 0.2 // หน้าแอปเริ่มเลื่อนขึ้นในกรอบขาว (0.2 x 670 = 134 ms)
+const entryDuration = 570 // ก้อนพื้นขาว + หน้าแอป: ตั้งแต่เริ่มจนหน้าแอปเต็มจอ
+const appRiseStart = 0.2 // หน้าแอปเริ่มเลื่อนขึ้นในกรอบขาว (0.2 x 570 = 114 ms)
 const motionBlur = 6 // ความแรงของ motion blur (px) ตั้งเป็น 0 เพื่อปิด
 
 type Phase = 'logo' | 'page'
