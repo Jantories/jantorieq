@@ -9,8 +9,9 @@ const firstStepMs = logoMs + 350
 const secondStepMs = logoMs + 1500
 const leaveMs = logoMs + 2800
 const loadingSlideDuration = 600 // หน้าดำเลื่อนไปซ้าย (เลื่อนเสร็จที่ 28% = 168 ms)
-const entryDuration = 900 // ก้อนพื้นขาว + หน้าแอป: ตั้งแต่เริ่มจนหน้าแอปเต็มจอ
-const appRiseStart = 0.2 // หน้าแอปเริ่มเลื่อนขึ้นในกรอบขาว (0.2 x 900 = 180 ms)
+const entryDuration = 670 // ก้อนพื้นขาว + หน้าแอป: ตั้งแต่เริ่มจนหน้าแอปเต็มจอ
+const appRiseStart = 0.2 // หน้าแอปเริ่มเลื่อนขึ้นในกรอบขาว (0.2 x 670 = 134 ms)
+const motionBlur = 6 // ความแรงของ motion blur (px) ตั้งเป็น 0 เพื่อปิด
 
 type Phase = 'logo' | 'page'
 
@@ -86,9 +87,34 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
     ], options)
     rise.onfinish = onDone
 
+    // 4) Motion blur: เบลอตามความเร็ว เร็วมากเบลอมาก แล้วกลับมาคมตอนหยุด
+    const blur = (k: number) => `blur(${motionBlur * k}px)`
+    const blurs = motionBlur > 0 ? [
+      loading.animate([
+        { filter: blur(0) },
+        { filter: blur(0.7), offset: 0.06 },
+        { filter: blur(0), offset: 0.28 },
+        { filter: blur(0) },
+      ], loadingOptions),
+      sheet.animate([
+        { filter: blur(0) },
+        { filter: blur(1), offset: 0.08 },
+        { filter: blur(1), offset: 0.4 },
+        { filter: blur(0), offset: 0.7 },
+        { filter: blur(0) },
+      ], options),
+      shell.animate([
+        { filter: blur(0) },
+        { filter: blur(0), offset: appRiseStart },
+        { filter: blur(1.5), offset: appRiseStart + (1 - appRiseStart) * 0.08, easing: 'ease-out' },
+        { filter: blur(0), offset: appRiseStart + (1 - appRiseStart) * 0.8 },
+        { filter: blur(0) },
+      ], options),
+    ] : []
+
     return () => {
       rise.onfinish = null
-      for (const animation of [slide, white, appGroup, rise]) animation.cancel()
+      for (const animation of [slide, white, appGroup, rise, ...blurs]) animation.cancel()
       shell.style.zIndex = oldZ
       shell.inert = oldInert
       shell.style.transformOrigin = oldOrigin
