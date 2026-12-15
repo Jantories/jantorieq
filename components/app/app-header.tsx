@@ -9,7 +9,7 @@ type Props = { profile: { greeting: string; status: string; name: string; avatar
 export function AppHeader({ profile, onAction, onNotifications, onLogout }: Props) {
   return (
     <header className="flex items-center gap-2.5 px-5">
-      <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/20 ring-[1.5px] ring-white">
+      <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/20">
         {profile.avatar ? (
           <Image src={profile.avatar} alt="รูปโปรไฟล์" fill sizes="40px" className="object-cover object-top" />
         ) : (
