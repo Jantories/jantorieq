@@ -353,7 +353,15 @@ export const cardProfiles = {
       small: '/images/card-back-9.png',
       large: '/images/card-back-9.png',
     },
-    backOverlay: { text: 'JC4-1777510-20', x: 50.69, y: 66.5, size: 6.975, align: 'center' as const, color: '#8d8d8d' },
+    backOverlay: {
+      text: 'ME4-1666488-86',
+      x: 50.62,
+      y: 66.5,
+      size: 6.91,
+      align: 'center' as const,
+      color: '#8c8c8c',
+      artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.5 },
+    },
   },
   tenth: {
     ...firstCard,
