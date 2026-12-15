@@ -1,12 +1,12 @@
-type Props = { className?: string }
+type Props = { src?: string; className?: string }
 
-// The first card's front is the supplied page in /public/cards/first/front.html, shown as-is.
+// The front is a supplied page (e.g. /public/cards/first/front.html), shown as-is.
 // In embed mode that page sizes and offsets its own frame so the clipped card lands exactly on this box.
-export function FirstCardFront({ className = '' }: Props) {
+export function FirstCardFront({ src = '/cards/first/front.html?embed=1', className = '' }: Props) {
   return (
     <div role="img" aria-label="บัตรประจำตัวประชาชน" className={`absolute inset-0 overflow-hidden ${className}`}>
       <iframe
-        src="/cards/first/front.html?embed=1"
+        src={src}
         title="บัตรประจำตัวประชาชน"
         tabIndex={-1}
         aria-hidden="true"
