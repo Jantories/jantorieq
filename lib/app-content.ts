@@ -132,19 +132,6 @@ export const cardProfiles = {
     seals: [],
     portrait: '/images/alpha/portrait-first.png',
     address: 'ที่อยู่ 376 ซ.มิตรภาพ 15 ต.ในเมือง อ.เมืองนครราชสีมา\nจ.นครราชสีมา',
-    back: {
-      small: '/images/card-back-1-jean.png',
-      large: '/images/card-back-1-jean.png',
-    },
-    backOverlay: {
-      text: 'ME4-1666488-86',
-      x: 50.62,
-      y: 66.5,
-      size: 6.91,
-      align: 'center' as const,
-      color: '#8c8c8c',
-      artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.5 },
-    },
     labelsLayer: true as boolean,
     holoVariant: 'plus20' as 'plus20' | undefined,
     fieldOverrides: {
