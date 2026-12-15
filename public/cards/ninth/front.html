@@ -278,7 +278,7 @@ document.documentElement.classList.toggle('embed', new URLSearchParams(location.
   // (ซูมของเบราว์เซอร์ ทั้ง pinch และ ctrl+scroll ก็ทริกเกอร์ resize ได้ ถ้าฟังอยู่จะทำให้การ์ดหดตามไปด้วย)
   // คำนวณใหม่เฉพาะตอนหมุนจอมือถือจริง ๆ (orientationchange) เท่านั้น
   var frame = document.querySelector('.frame');
-  function sizeFrame(){ frame.style.width = Math.min(window.innerWidth * 0.94, 900) + 'px'; }
+  function sizeFrame(){ if (document.documentElement.classList.contains('embed')) return; frame.style.width = Math.min(window.innerWidth * 0.94, 900) + 'px'; }
   sizeFrame();
   window.addEventListener('orientationchange', sizeFrame);
 })();
