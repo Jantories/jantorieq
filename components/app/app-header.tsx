@@ -11,7 +11,7 @@ export function AppHeader({ profile, onAction, onNotifications, onLogout }: Prop
     <header className="flex items-center gap-2.5 px-5">
       <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/20">
         {profile.avatar ? (
-          <Image src={profile.avatar} alt="รูปโปรไฟล์" fill sizes="40px" className="object-cover object-top" />
+          <Image src={profile.avatar} alt="รูปโปรไฟล์" fill sizes="40px" className="origin-top scale-[1.14] object-cover object-top" />
         ) : (
           <CroppedImage
             src="/images/source-front.png"

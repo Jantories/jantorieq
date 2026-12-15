@@ -19,8 +19,8 @@ export function ProfileSummary({ profileId, compact = false, lightText = false, 
   return (
     <div className={compact || smallImage ? 'mt-5 flex items-center justify-center gap-4' : 'mt-5 flex items-center justify-center gap-5'}>
       {avatar ? (
-        <div className={`relative ${sizeClass} shrink-0 overflow-hidden rounded-full ring-1 ring-neutral-200`}>
-          <Image src={avatar} alt="รูปโปรไฟล์" fill sizes={compact ? '64px' : '96px'} className="object-cover object-top" />
+        <div className={`relative ${sizeClass} shrink-0 overflow-hidden rounded-full`}>
+          <Image src={avatar} alt="รูปโปรไฟล์" fill sizes={compact ? '64px' : '96px'} className="origin-top scale-[1.14] object-cover object-top" />
         </div>
       ) : (
         <CroppedImage
@@ -28,7 +28,7 @@ export function ProfileSummary({ profileId, compact = false, lightText = false, 
           natural={profile.photo.natural}
           crop={profile.photo.crop}
           alt="รูปโปรไฟล์"
-          className={`${sizeClass} shrink-0 rounded-full ring-1 ring-neutral-200`}
+          className={`${sizeClass} shrink-0 rounded-full`}
         />
       )}
       <p className={compact || lightText ? 'text-sm font-[100] leading-snug text-neutral-800' : 'text-lg font-medium leading-snug text-neutral-800'}>
