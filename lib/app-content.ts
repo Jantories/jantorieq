@@ -344,6 +344,9 @@ export const cardProfiles = {
   ninth: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/ninth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/ninth/front.html?embed=1' as string | undefined,
     number: '9 9999 99999 99 9',
     fullNameTh: 'นาย ผู้ใช้งาน คนที่เก้า',
     firstNameEn: 'Mr. Ninth',
