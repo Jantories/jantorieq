@@ -53,7 +53,7 @@ export function ServiceMenu({
                 style={{ backgroundColor: CIRCLE }}
                 className="flex size-[62px] items-center justify-center rounded-full"
               >
-                <img src={icons[id]} alt="" draggable={false} className="size-[62px]" />
+                <img src={icons[id]} alt="" draggable={false} decoding="async" className="size-[62px]" />
               </span>
               <span
                 className={`w-[76px] whitespace-pre-line text-center text-xs font-normal leading-4 ${disabled ? 'text-neutral-400' : 'text-neutral-900'}`}
