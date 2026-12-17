@@ -102,6 +102,7 @@ export function BannerCarousel({ onAction }: { onAction: (msg: string) => void }
                       src={b.src}
                       alt=""
                       draggable={false}
+                      decoding="async"
                       className="absolute max-w-none select-none"
                       style={{
                         left: `${b.bleed.left}%`,
@@ -117,6 +118,7 @@ export function BannerCarousel({ onAction }: { onAction: (msg: string) => void }
                       src={b.src}
                       alt=""
                       draggable={false}
+                      decoding="async"
                       className="block size-full select-none object-cover"
                     />
                   </span>

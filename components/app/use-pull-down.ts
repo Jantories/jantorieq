@@ -45,8 +45,6 @@ export function usePullDown(enabled: boolean) {
       startY = y
       active = false
       pulled = 0
-      // The layer is ready before the finger has moved far enough to start the pull.
-      if (ref.current) ref.current.style.willChange = 'transform'
     }
 
     const flush = () => {
@@ -63,6 +61,9 @@ export function usePullDown(enabled: boolean) {
           clear()
           return false
         }
+        // Only a downward drag gets its own GPU layer, so an ordinary scroll (finger moving up) never
+        // builds a layer for the whole page at its first touch.
+        if (distance > 1 && ref.current && !ref.current.style.willChange) ref.current.style.willChange = 'transform'
         if (distance < activateDistance) return false
         active = true
         clearTimeout(clearTimer)
