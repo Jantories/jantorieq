@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { ArrowLeft, KeyRound, LockKeyhole } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -12,7 +11,6 @@ const inputClass =
   'h-11 rounded-lg border border-input bg-background px-3 font-normal outline-none transition focus-visible:ring-2 focus-visible:ring-ring'
 
 export function AdminAuthForm() {
-  const router = useRouter()
   const [mode, setMode] = useState<AuthMode>('sign-in')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -45,8 +43,9 @@ export function AdminAuthForm() {
         return
       }
 
-      router.replace('/admin')
-      router.refresh()
+      // Full navigation so mobile browsers send the freshly stored session cookie
+      // instead of reusing a cached client-side router payload for /admin.
+      window.location.replace('/admin')
     } catch {
       setError('ไม่สามารถเชื่อมต่อได้ กรุณาลองอีกครั้ง')
     } finally {
