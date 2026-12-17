@@ -123,7 +123,9 @@ export function BannerCarousel({ onAction }: { onAction: (msg: string) => void }
                 key={slot}
                 type="button"
                 onClick={() => {
-                  if (!movedRef.current) onAction(b.title)
+                  if (movedRef.current) return
+                  if (b.href) window.open(b.href, '_blank', 'noopener,noreferrer')
+                  else onAction(b.title)
                 }}
                 aria-label={b.title}
                 tabIndex={isCurrent ? 0 : -1}

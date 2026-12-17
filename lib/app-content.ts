@@ -450,10 +450,16 @@ export const banners = [
   {
     src: '/images/banner-registration.png',
     title: 'บริการทะเบียนออนไลน์',
+    href: 'https://thportal.bora.dopa.go.th/#',
     // Placement (% of the 4:1 banner box) that maps the artwork's blue panel onto the box so the cards poke out above it
     bleed: { left: -0.254, top: -17.03, width: 100.38, height: 118.13 },
   },
-] as { src: string; title: string; bleed: { left: number; top: number; width: number; height: number } | null }[]
+] as {
+  src: string
+  title: string
+  href?: string
+  bleed: { left: number; top: number; width: number; height: number } | null
+}[]
 
 export const announcementPage = {
   title: 'ประกาศ',
