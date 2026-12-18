@@ -36,6 +36,7 @@ const birthCertificateImages: Record<string, string | undefined> = {
   first: '/images/birth-certificate-first.svg',
   sixth: '/images/birth-certificate-sixth.svg',
   seventh: '/images/birth-certificate-seventh.svg',
+  ninth: '/images/birth-certificate-ninth.svg',
   tenth: '/images/birth-certificate-tenth.svg',
   eleventh: '/images/birth-certificate-eleventh.svg',
 }
