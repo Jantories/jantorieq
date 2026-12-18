@@ -34,6 +34,7 @@ import { announcements, cardInfoProfiles, cardProfiles, profiles } from '@/lib/a
 const civilDocumentProfiles: readonly string[] = ['first', 'eighth', 'tenth']
 const birthCertificateImages: Record<string, string | undefined> = {
   first: '/images/birth-certificate-first.svg',
+  third: '/images/birth-certificate-ninth.svg',
   sixth: '/images/birth-certificate-sixth.svg',
   seventh: '/images/birth-certificate-seventh.svg',
   tenth: '/images/birth-certificate-tenth.svg',
@@ -41,6 +42,7 @@ const birthCertificateImages: Record<string, string | undefined> = {
 }
 const houseRegistrationImages: Record<string, { info: string; members: string } | undefined> = {
   first: { info: '/images/house-info-first.svg', members: '/images/house-members-first.svg' },
+  third: { info: '/images/house-info-third.svg', members: '/images/house-members-third.svg' },
   seventh: { info: '/images/house-info-seventh.svg', members: '/images/house-members-seventh.svg' },
   tenth: { info: '/images/house-info-tenth.svg', members: '/images/house-members-tenth.svg' },
   eleventh: { info: '/images/house-info-eleventh.svg', members: '/images/house-members-eleventh.svg' },
