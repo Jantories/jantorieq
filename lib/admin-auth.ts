@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { auth } from '@/lib/auth'
+import { auth, getSameOriginList } from '@/lib/auth'
 
 export async function getAdminSession(headers: Headers) {
   const configuredAdmin = process.env.ADMIN_EMAIL?.trim().toLowerCase()
@@ -15,6 +15,8 @@ export async function getAdminSession(headers: Headers) {
 export async function isTrustedAppOrigin(request: Request) {
   const origin = request.headers.get('origin')
   if (!origin || origin === 'null') return false
+
+  if (getSameOriginList(request).includes(origin)) return true
 
   const context = await auth.$context
   return context.trustedOrigins.includes(origin)

@@ -15,6 +15,40 @@ const configuredOrigins = (process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? '')
   .map((origin) => origin.trim())
   .filter(Boolean)
 
+const staticTrustedOrigins = [
+  ...configuredOrigins,
+  ...(process.env.NODE_ENV === 'development'
+    ? [
+        'http://localhost:3000',
+        ...(process.env.V0_RUNTIME_URL ? [process.env.V0_RUNTIME_URL] : []),
+        ...(process.env.V0_DEV_APP_URL ? [process.env.V0_DEV_APP_URL] : []),
+        ...(process.env.V0_BUILD_URL ? [process.env.V0_BUILD_URL] : []),
+        ...(process.env.V0_SANDBOX_URL ? [process.env.V0_SANDBOX_URL] : []),
+      ]
+    : []),
+  ...(process.env.NODE_ENV === 'production'
+    ? [
+        ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+        ...(process.env.VERCEL_BRANCH_URL ? [`https://${process.env.VERCEL_BRANCH_URL}`] : []),
+        ...(process.env.VERCEL_PROJECT_PRODUCTION_URL
+          ? [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`]
+          : []),
+      ]
+    : []),
+]
+
+// Trust the origin the browser actually loaded the page from (the platform-set Host header).
+// A cross-site page can never produce an Origin equal to our own Host, so CSRF protection
+// stays intact while production aliases, custom domains and mobile hosts all work.
+export function getSameOriginList(request?: Request) {
+  const host = (request?.headers.get('x-forwarded-host') ?? request?.headers.get('host'))
+    ?.split(',')[0]
+    ?.trim()
+  if (!host || !/^[a-z0-9.-]+(:\d+)?$/i.test(host)) return []
+  const isLocal = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host)
+  return [`${isLocal ? 'http' : 'https'}://${host}`]
+}
+
 export const auth = betterAuth({
   database: pool,
   baseURL:
@@ -29,27 +63,7 @@ export const auth = betterAuth({
     autoSignIn: true,
     minPasswordLength: 12,
   },
-  trustedOrigins: [
-    ...configuredOrigins,
-    ...(process.env.NODE_ENV === 'development'
-      ? [
-          'http://localhost:3000',
-          ...(process.env.V0_RUNTIME_URL ? [process.env.V0_RUNTIME_URL] : []),
-          ...(process.env.V0_DEV_APP_URL ? [process.env.V0_DEV_APP_URL] : []),
-          ...(process.env.V0_BUILD_URL ? [process.env.V0_BUILD_URL] : []),
-          ...(process.env.V0_SANDBOX_URL ? [process.env.V0_SANDBOX_URL] : []),
-        ]
-      : []),
-    ...(process.env.NODE_ENV === 'production'
-      ? [
-          ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
-          ...(process.env.VERCEL_BRANCH_URL ? [`https://${process.env.VERCEL_BRANCH_URL}`] : []),
-          ...(process.env.VERCEL_PROJECT_PRODUCTION_URL
-            ? [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`]
-            : []),
-        ]
-      : []),
-  ],
+  trustedOrigins: (request) => [...staticTrustedOrigins, ...getSameOriginList(request)],
   session: {
     expiresIn: 60 * 60 * 24 * 7,
     updateAge: 60 * 60 * 24,

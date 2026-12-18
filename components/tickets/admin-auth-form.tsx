@@ -39,7 +39,23 @@ export function AdminAuthForm() {
       })
 
       if (!response.ok) {
-        setError('เข้าสู่ระบบหรือสร้างบัญชีไม่สำเร็จ กรุณาตรวจสอบข้อมูลแล้วลองอีกครั้ง')
+        setError(
+          response.status === 403
+            ? 'โดเมนนี้ไม่ได้รับอนุญาตให้เข้าสู่ระบบ กรุณาเปิดจากลิงก์หลักของเว็บ'
+            : 'เข้าสู่ระบบหรือสร้างบัญชีไม่สำเร็จ กรุณาตรวจสอบข้อมูลแล้วลองอีกครั้ง',
+        )
+        return
+      }
+
+      // Confirm the browser actually stored the session cookie (some in-app mobile
+      // browsers block it) before navigating, so we never bounce back silently.
+      const sessionResponse = await fetch('/api/auth/get-session', {
+        cache: 'no-store',
+        credentials: 'same-origin',
+      })
+      const sessionData = sessionResponse.ok ? await sessionResponse.json().catch(() => null) : null
+      if (!sessionData?.session) {
+        setError('เบราว์เซอร์นี้ไม่ยอมเก็บคุกกี้เข้าสู่ระบบ กรุณาเปิดด้วย Safari หรือ Chrome แล้วลองอีกครั้ง')
         return
       }
 
