@@ -17,13 +17,17 @@ function BackspaceIcon() {
   )
 }
 
-export function PinScreen({ onUnlock, onClose }: { onUnlock: (pin: string) => boolean; onClose?: () => void }) {
+const minPinLength = 8
+const maxPinLength = 9
+
+export function PinScreen({ onUnlock, onClose, canExtend }: { onUnlock: (pin: string) => boolean; onClose?: () => void; canExtend?: (partial: string) => boolean }) {
   const [pin, setPin] = useState('')
   const [error, setError] = useState(false)
   const [checking, setChecking] = useState(false)
 
   function submit(value: string) {
-    if (value.length !== 8 || checking) return
+    if (value.length < minPinLength || checking) return
+    if (value.length < maxPinLength && canExtend?.(value)) return
     setChecking(true)
     window.setTimeout(() => {
       if (onUnlock(value)) {
@@ -39,7 +43,7 @@ export function PinScreen({ onUnlock, onClose }: { onUnlock: (pin: string) => bo
 
   function addDigit(digit: string) {
     if (checking) return
-    const next = `${pin}${digit}`.slice(0, 8)
+    const next = `${pin}${digit}`.slice(0, maxPinLength)
     setPin(next)
     setError(false)
     submit(next)
@@ -57,7 +61,7 @@ export function PinScreen({ onUnlock, onClose }: { onUnlock: (pin: string) => bo
         <div className="h-[3px] w-28 rounded-full bg-neutral-300" aria-hidden />
         <h1 className="mt-6 text-lg font-normal text-brand-dark">ระบุรหัสผ่าน</h1>
         <div className="mt-6 flex gap-3" aria-label="รหัส PIN">
-          {Array.from({ length: 8 }, (_, index) => (
+          {Array.from({ length: Math.max(minPinLength, pin.length) }, (_, index) => (
             <span key={index} className={`size-5 rounded-full transition-colors ${index < pin.length ? 'bg-brand' : 'bg-brand/10'}`} />
           ))}
         </div>
