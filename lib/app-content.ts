@@ -450,6 +450,19 @@ export const cardProfiles = {
     expiryTh: card.expiryTh,
     expiryEn: card.expiryEn,
     photoCode: card.photoCode,
+    back: {
+      small: '/images/card-back-6.png',
+      large: '/images/card-back-6.png',
+    },
+    backOverlay: {
+      text: 'JC4-1788426-99',
+      x: 50.62,
+      y: 66.5,
+      size: 6.91,
+      align: 'center' as const,
+      color: '#8c8c8c',
+      artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.5 },
+    },
   },
 } as const
 
