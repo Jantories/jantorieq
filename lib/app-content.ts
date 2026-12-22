@@ -18,7 +18,7 @@ export const profiles = {
   ninth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ สีรีณ อรรถเวทยวรวุฒิ', avatar: '/images/alpha/portrait-ninth.png' },
   tenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิวกร สุสัมพันธ์ไพบูลย์', avatar: '/images/card-photo-siwakorn.png' },
   eleventh: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิระ เพ็ญกิตติ', avatar: '/images/alpha/portrait-eleventh.png' },
-  twelfth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ชื่อ นามสกุล' },
+  twelfth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศรุต สุวรรณสุทธิ', avatar: '/images/alpha/portrait-twelfth.png' },
 } as const
 
 export const card = {
@@ -431,25 +431,26 @@ export const cardProfiles = {
       artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.2 },
     },
   },
-  // PIN 18035100. Identity fields are the template placeholders; replace them with the real details.
+  // PIN 18035100. Identity fields match the supplied card HTML.
   twelfth: {
     ...firstCard,
     ...liveCard,
     // The front is the supplied card HTML (/public/cards/twelfth/front.html), shown as-is.
     htmlFront: true as boolean,
     htmlFrontSrc: '/cards/twelfth/front.html?embed=1' as string | undefined,
-    number: card.number,
-    fullNameTh: card.fullNameTh,
-    firstNameEn: card.firstNameEn,
-    lastNameEn: card.lastNameEn,
-    birthTh: card.birthTh,
-    birthEn: card.birthEn,
-    address: card.address,
-    issueTh: card.issueTh,
-    issueEn: card.issueEn,
-    expiryTh: card.expiryTh,
-    expiryEn: card.expiryEn,
-    photoCode: card.photoCode,
+    portrait: '/images/alpha/portrait-twelfth.png',
+    number: '1 1014 02376 74 7',
+    fullNameTh: 'นาย ศรุต สุวรรณสุทธิ',
+    firstNameEn: 'Mr Sarut',
+    lastNameEn: 'Suvarnasuddhi',
+    birthTh: '18 มี.ค. 2549',
+    birthEn: '18 Mar. 2006',
+    address: 'ที่อยู่ 228/16 ถ.ลาดพร้าว แขวงจอมพล เขตจตุจักร\nกรุงเทพมหานคร',
+    issueTh: '22 มิ.ย. 2567',
+    issueEn: '22 Jun. 2024',
+    expiryTh: '17 มี.ค. 2576',
+    expiryEn: '17 Mar. 2033',
+    photoCode: '1030-02-06221524',
     back: {
       small: '/images/card-back-6.png',
       large: '/images/card-back-6.png',
@@ -789,7 +790,17 @@ export const cardInfoProfiles = {
     issue: '4 พ.ย. 2566',
     expiry: '11 มิ.ย. 2575',
   },
-  twelfth: { ...cardInfo, photo: '/images/card-photo.png' },
+  twelfth: {
+    ...firstCardInfo,
+    photo: '/images/alpha/portrait-twelfth.png',
+    number: '1-1014-02376-74-7',
+    nameTh: 'นาย ศรุต สุวรรณสุทธิ',
+    nameEn: 'Mr Sarut  Suvarnasuddhi',
+    address: '228/16 ถ.ลาดพร้าว แขวงจอมพล เขตจตุจักร กรุงเทพมหานคร',
+    birth: '18 มี.ค. 2549',
+    issue: '22 มิ.ย. 2567',
+    expiry: '17 มี.ค. 2576',
+  },
 } as const
 
 export const chat = {
