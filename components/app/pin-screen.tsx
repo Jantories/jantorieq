@@ -18,7 +18,7 @@ function BackspaceIcon() {
 }
 
 const minPinLength = 8
-const maxPinLength = 9
+const maxPinLength = 8
 
 export function PinScreen({ onUnlock, onClose, canExtend }: { onUnlock: (pin: string) => boolean; onClose?: () => void; canExtend?: (partial: string) => boolean }) {
   const [pin, setPin] = useState('')

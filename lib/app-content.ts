@@ -431,7 +431,7 @@ export const cardProfiles = {
       artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.2 },
     },
   },
-  // PIN 180351000. Identity fields are the template placeholders; replace them with the real details.
+  // PIN 18035100. Identity fields are the template placeholders; replace them with the real details.
   twelfth: {
     ...firstCard,
     ...liveCard,

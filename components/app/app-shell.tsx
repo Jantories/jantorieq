@@ -97,7 +97,7 @@ export function AppShell() {
     '09225110': 'tenth', '10201020': 'first', '22222222': 'second', '33333333': 'third',
     '44444444': 'fourth', '55555555': 'fifth', '22082051': 'sixth',
     '77777777': 'seventh', '88888888': 'eighth', '99999999': 'ninth',
-    '12062005': 'eleventh', '180351000': 'twelfth',
+    '12062005': 'eleventh', '18035100': 'twelfth',
   } as const
 
   // True while the typed digits could still grow into a longer PIN (e.g. the first 8 digits of a 9-digit PIN).
