@@ -180,9 +180,6 @@ export const cardProfiles = {
   third: {
     ...firstCard,
     ...liveCard,
-    // The front is the supplied card HTML (/public/cards/third/front.html), shown as-is.
-    htmlFront: true as boolean,
-    htmlFrontSrc: '/cards/third/front.html?embed=1' as string | undefined,
     portrait: '/images/alpha/portrait-third.png',
     number: '1 1008 01640 48 0',
     fullNameTh: 'นาย ธรรมเชษฐ์ เชาว์วิศวชัย',
@@ -438,6 +435,9 @@ export const cardProfiles = {
   twelfth: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/twelfth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/twelfth/front.html?embed=1' as string | undefined,
     number: card.number,
     fullNameTh: card.fullNameTh,
     firstNameEn: card.firstNameEn,
