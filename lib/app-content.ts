@@ -18,6 +18,7 @@ export const profiles = {
   ninth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ สีรีณ อรรถเวทยวรวุฒิ', avatar: '/images/alpha/portrait-ninth.png' },
   tenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิวกร สุสัมพันธ์ไพบูลย์', avatar: '/images/card-photo-siwakorn.png' },
   eleventh: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิระ เพ็ญกิตติ', avatar: '/images/alpha/portrait-eleventh.png' },
+  twelfth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ชื่อ นามสกุล' },
 } as const
 
 export const card = {
@@ -430,6 +431,39 @@ export const cardProfiles = {
       artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.2 },
     },
   },
+  // PIN 18035100. Identity fields are the template placeholders; replace them with the real details.
+  twelfth: {
+    ...firstCard,
+    ...liveCard,
+    // The front is the supplied card HTML (/public/cards/twelfth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/twelfth/front.html?embed=1' as string | undefined,
+    number: card.number,
+    fullNameTh: card.fullNameTh,
+    firstNameEn: card.firstNameEn,
+    lastNameEn: card.lastNameEn,
+    birthTh: card.birthTh,
+    birthEn: card.birthEn,
+    address: card.address,
+    issueTh: card.issueTh,
+    issueEn: card.issueEn,
+    expiryTh: card.expiryTh,
+    expiryEn: card.expiryEn,
+    photoCode: card.photoCode,
+    back: {
+      small: '/images/card-back-6.png',
+      large: '/images/card-back-6.png',
+    },
+    backOverlay: {
+      text: 'JC4-1788426-99',
+      x: 50.62,
+      y: 66.5,
+      size: 6.91,
+      align: 'center' as const,
+      color: '#8c8c8c',
+      artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.5 },
+    },
+  },
 } as const
 
 export const sections = {
@@ -755,6 +789,7 @@ export const cardInfoProfiles = {
     issue: '4 พ.ย. 2566',
     expiry: '11 มิ.ย. 2575',
   },
+  twelfth: { ...cardInfo, photo: '/images/card-photo.png' },
 } as const
 
 export const chat = {
