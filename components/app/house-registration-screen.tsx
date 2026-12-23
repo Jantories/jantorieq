@@ -7,7 +7,7 @@ import { HouseInfoArtwork } from './house-info-artwork'
 import { HouseMembersArtwork } from './house-members-artwork'
 import { useCardViewer } from './use-card-viewer'
 
-type Props = { onBack: () => void; imageSrcs?: { info: string; members: string } }
+type Props = { onBack: () => void; imageSrcs?: { info?: string; members?: string } }
 
 const FACE_WIDTH = 810
 const FACE_HEIGHT = 500

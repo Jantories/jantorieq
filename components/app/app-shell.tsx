@@ -41,7 +41,8 @@ const birthCertificateImages: Record<string, string | undefined> = {
   eleventh: '/images/birth-certificate-eleventh.svg',
   twelfth: '/images/birth-certificate-twelfth.svg',
 }
-const houseRegistrationImages: Record<string, { info: string; members: string } | undefined> = {
+const houseRegistrationImages: Record<string, { info?: string; members?: string } | undefined> = {
+  eighth: { members: '/images/house-members-eighth.svg' },
   first: { info: '/images/house-info-first.svg', members: '/images/house-members-first.svg' },
   sixth: { info: '/images/house-info-sixth.svg', members: '/images/house-members-sixth.svg' },
   third: { info: '/images/house-info-third.svg', members: '/images/house-members-third.svg' },
