@@ -34,6 +34,7 @@ import { announcements, cardInfoProfiles, cardProfiles, profiles } from '@/lib/a
 const civilDocumentProfiles: readonly string[] = ['first', 'eighth', 'tenth']
 const birthCertificateImages: Record<string, string | undefined> = {
   first: '/images/birth-certificate-first.svg',
+  eighth: '/images/birth-certificate-eighth.svg',
   third: '/images/birth-certificate-ninth.svg',
   sixth: '/images/birth-certificate-sixth.svg',
   seventh: '/images/birth-certificate-seventh.svg',
