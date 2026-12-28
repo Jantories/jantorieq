@@ -20,6 +20,7 @@ export const profiles = {
   eleventh: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิระ เพ็ญกิตติ', avatar: '/images/alpha/portrait-eleventh.png' },
   twelfth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศรุต สุวรรณสุทธิ', avatar: '/images/alpha/portrait-twelfth.png' },
   thirteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ วัฑฒกร ยังวาณิช', avatar: '/images/alpha/portrait-thirteenth.jpg' },
+  fourteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิลป์ชัย ชัยกิตติศิลป์', avatar: '/images/alpha/portrait-fourteenth.jpg' },
 } as const
 
 export const card = {
@@ -500,6 +501,40 @@ export const cardProfiles = {
       artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.6 },
     },
   },
+  // PIN 67676767. Identity fields match the supplied card HTML.
+  fourteenth: {
+    ...firstCard,
+    ...liveCard,
+    // The front is the supplied card HTML (/public/cards/fourteenth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/fourteenth/front.html?embed=1' as string | undefined,
+    portrait: '/images/alpha/portrait-fourteenth.jpg',
+    number: '1 1017 00497 44 5',
+    fullNameTh: 'นาย ศิลป์ชัย ชัยกิตติศิลป์',
+    firstNameEn: 'Mr. Silpchai',
+    lastNameEn: 'Jaikittisilpa',
+    birthTh: '11 พ.ย. 2549',
+    birthEn: '11 Nov. 2006',
+    address: 'ที่อยู่ 166/5 ซ.สุขุมวิท 49(กลาง) แขวงคลองตันเหนือ\nเขตวัฒนา กรุงเทพมหานคร',
+    issueTh: '2 ธ.ค. 2567',
+    issueEn: '2 Dec. 2024',
+    expiryTh: '10 พ.ย. 2576',
+    expiryEn: '10 Nov. 2033',
+    photoCode: '1039-02-12021028',
+    back: {
+      small: '/images/card-back-fourteenth.png',
+      large: '/images/card-back-fourteenth.png',
+    },
+    backOverlay: {
+      text: 'ME0-1191606-82',
+      x: 50.62,
+      y: 66.5,
+      size: 6.91,
+      align: 'center' as const,
+      color: '#8c8c8c',
+      artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.5 },
+    },
+  },
 } as const
 
 export const sections = {
@@ -846,6 +881,17 @@ export const cardInfoProfiles = {
     birth: '11 ธ.ค. 2549',
     issue: '23 ส.ค. 2569',
     expiry: '10 ธ.ค. 2577',
+  },
+  fourteenth: {
+    ...firstCardInfo,
+    photo: '/images/alpha/portrait-fourteenth.jpg',
+    number: '1-1017-00497-44-5',
+    nameTh: 'นาย ศิลป์ชัย ชัยกิตติศิลป์',
+    nameEn: 'Mr. Silpchai  Jaikittisilpa',
+    address: '166/5 ซ.สุขุมวิท 49(กลาง) แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพมหานคร',
+    birth: '11 พ.ย. 2549',
+    issue: '2 ธ.ค. 2567',
+    expiry: '10 พ.ย. 2576',
   },
 } as const
 

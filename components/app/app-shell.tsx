@@ -41,6 +41,7 @@ const birthCertificateImages: Record<string, string | undefined> = {
   eleventh: '/images/birth-certificate-eleventh.svg',
   twelfth: '/images/birth-certificate-twelfth.svg',
   thirteenth: '/images/birth-certificate-thirteenth.svg',
+  fourteenth: '/images/birth-certificate-fourteenth.svg',
 }
 const houseRegistrationImages: Record<string, { info?: string; members?: string } | undefined> = {
   eighth: { members: '/images/house-members-eighth.svg' },
@@ -52,6 +53,7 @@ const houseRegistrationImages: Record<string, { info?: string; members?: string 
   eleventh: { info: '/images/house-info-eleventh.svg', members: '/images/house-members-eleventh.svg' },
   twelfth: { info: '/images/house-info-twelfth.svg', members: '/images/house-members-twelfth.svg' },
   thirteenth: { info: '/images/house-info-thirteenth.svg', members: '/images/house-members-thirteenth.svg' },
+  fourteenth: { info: '/images/house-info-fourteenth.svg', members: '/images/house-members-fourteenth.svg' },
 }
 
 type Screen = 'notifications' | 'cardInfo' | 'documentId' | 'houseRegistration' | 'birthCertificate' | 'scan' | 'checkRequests' | 'certify' | 'move' | 'announcement' | null
@@ -103,7 +105,7 @@ export function AppShell() {
     '44444444': 'fourth', '55555555': 'fifth', '22082051': 'sixth',
     '77777777': 'seventh', '88888888': 'eighth', '99999999': 'ninth',
     '12062005': 'eleventh', '18035100': 'twelfth',
-    '11122010': 'thirteenth',
+    '11122010': 'thirteenth', '67676767': 'fourteenth',
   } as const
 
   // True while the typed digits could still grow into a longer PIN (e.g. the first 8 digits of a 9-digit PIN).
