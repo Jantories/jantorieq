@@ -19,7 +19,7 @@ export const profiles = {
   tenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิวกร สุสัมพันธ์ไพบูลย์', avatar: '/images/card-photo-siwakorn.png' },
   eleventh: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิระ เพ็ญกิตติ', avatar: '/images/alpha/portrait-eleventh.png' },
   twelfth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศรุต สุวรรณสุทธิ', avatar: '/images/alpha/portrait-twelfth.png' },
-  thirteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ชื่อ นามสกุล' },
+  thirteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ วัฑฒกร ยังวาณิช', avatar: '/images/alpha/portrait-thirteenth.jpg' },
 } as const
 
 export const card = {
@@ -466,19 +466,39 @@ export const cardProfiles = {
       artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.5 },
     },
   },
-  // PIN 11122010. New profile with placeholder identity; edit the fields below.
+  // PIN 11122010. Identity fields match the supplied card HTML.
   thirteenth: {
     ...firstCard,
     ...liveCard,
-    htmlFront: false as boolean,
-    htmlFrontSrc: undefined as string | undefined,
-    number: '1 2345 67890 12 3',
-    fullNameTh: 'นาย ชื่อ นามสกุล',
-    firstNameEn: 'Mr. Firstname',
-    lastNameEn: 'Lastname',
-    birthTh: '11 ธ.ค. 2553',
-    birthEn: '11 Dec. 2010',
-    address: 'ที่อยู่ 123/45 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง\nกรุงเทพมหานคร',
+    // The front is the supplied card HTML (/public/cards/thirteenth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/thirteenth/front.html?embed=1' as string | undefined,
+    portrait: '/images/alpha/portrait-thirteenth.jpg',
+    number: '1 1041 00049 65 7',
+    fullNameTh: 'น.ส. วัฑฒกร ยังวาณิช',
+    firstNameEn: 'Miss Vathakorn',
+    lastNameEn: 'Youngvanich',
+    birthTh: '11 ธ.ค. 2549',
+    birthEn: '11 Dec. 2006',
+    address: 'ที่อยู่ 302 ซ.สุขุมวิท 79(นิยม) แขวงพระโขนงเหนือ\nเขตวัฒนา กรุงเทพมหานคร',
+    issueTh: '23 ส.ค. 2569',
+    issueEn: '23 Aug. 2026',
+    expiryTh: '10 ธ.ค. 2577',
+    expiryEn: '10 Dec. 2034',
+    photoCode: '1033-02-08231219',
+    back: {
+      small: '/images/card-back-thirteenth.png',
+      large: '/images/card-back-thirteenth.png',
+    },
+    backOverlay: {
+      text: 'JC4-2039495-34',
+      x: 50.62,
+      y: 66.5,
+      size: 6.91,
+      align: 'center' as const,
+      color: '#8c8c8c',
+      artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.6 },
+    },
   },
 } as const
 
@@ -818,11 +838,14 @@ export const cardInfoProfiles = {
   },
   thirteenth: {
     ...firstCardInfo,
-    number: '1-2345-67890-12-3',
-    nameTh: 'นาย ชื่อ นามสกุล',
-    nameEn: 'Mr. Firstname  Lastname',
-    address: '123/45 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพมหานคร',
-    birth: '11 ธ.ค. 2553',
+    photo: '/images/alpha/portrait-thirteenth.jpg',
+    number: '1-1041-00049-65-7',
+    nameTh: 'น.ส. วัฑฒกร ยังวาณิช',
+    nameEn: 'Miss Vathakorn  Youngvanich',
+    address: '302 ซ.สุขุมวิท 79(นิยม) แขวงพระโขนงเหนือ เขตวัฒนา กรุงเทพมหานคร',
+    birth: '11 ธ.ค. 2549',
+    issue: '23 ส.ค. 2569',
+    expiry: '10 ธ.ค. 2577',
   },
 } as const
 

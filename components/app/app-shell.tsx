@@ -40,6 +40,7 @@ const birthCertificateImages: Record<string, string | undefined> = {
   tenth: '/images/birth-certificate-tenth.svg',
   eleventh: '/images/birth-certificate-eleventh.svg',
   twelfth: '/images/birth-certificate-twelfth.svg',
+  thirteenth: '/images/birth-certificate-thirteenth.svg',
 }
 const houseRegistrationImages: Record<string, { info?: string; members?: string } | undefined> = {
   eighth: { members: '/images/house-members-eighth.svg' },
@@ -50,6 +51,7 @@ const houseRegistrationImages: Record<string, { info?: string; members?: string 
   tenth: { info: '/images/house-info-tenth.svg', members: '/images/house-members-tenth.svg' },
   eleventh: { info: '/images/house-info-eleventh.svg', members: '/images/house-members-eleventh.svg' },
   twelfth: { info: '/images/house-info-twelfth.svg', members: '/images/house-members-twelfth.svg' },
+  thirteenth: { info: '/images/house-info-thirteenth.svg', members: '/images/house-members-thirteenth.svg' },
 }
 
 type Screen = 'notifications' | 'cardInfo' | 'documentId' | 'houseRegistration' | 'birthCertificate' | 'scan' | 'checkRequests' | 'certify' | 'move' | 'announcement' | null
