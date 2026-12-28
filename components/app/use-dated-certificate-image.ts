@@ -36,10 +36,13 @@ function formatThaiCertificationDate(dateKey: string) {
   return `วันที่ ${day} เดือน ${THAI_MONTHS[month - 1]} พ.ศ. ${year + 543}`
 }
 
+const KEEP_ORIGINAL_DATE = 'original'
+
 async function fetchDatedSvg([src, dateKey]: readonly [string, string]) {
   const response = await fetch(src)
   if (!response.ok) throw new Error(`Failed to load ${src}`)
   const svg = await response.text()
+  if (dateKey === KEEP_ORIGINAL_DATE) return svg
   return svg.replace(CERTIFICATION_DATE_PATTERN, `$1${formatThaiCertificationDate(dateKey)}$2`)
 }
 
@@ -48,7 +51,7 @@ async function fetchDatedSvg([src, dateKey]: readonly [string, string]) {
  * date is replaced with today's date (Asia/Bangkok, Buddhist era).
  * Returns undefined until the image is ready.
  */
-export function useDatedCertificateImage(src: string) {
+export function useDatedCertificateImage(src: string, keepOriginalDate = false) {
   const [dateKey, setDateKey] = useState(getTodayKey)
 
   useEffect(() => {
@@ -77,7 +80,7 @@ export function useDatedCertificateImage(src: string) {
     }
   }, [])
 
-  const { data: svg } = useSWR([src, dateKey] as const, fetchDatedSvg, {
+  const { data: svg } = useSWR([src, keepOriginalDate ? KEEP_ORIGINAL_DATE : dateKey] as const, fetchDatedSvg, {
     revalidateOnFocus: false,
     revalidateOnReconnect: false,
     keepPreviousData: true,
