@@ -228,7 +228,7 @@ export function AppShell() {
     if (screen === 'cardInfo') return <CardInfoScreen cardInfo={activeCardInfo} onBack={() => setScreen(null)} />
     if (screen === 'documentId') return <DocumentIdScreen cardImage={activeCard.front.large} holo={activeCard.holo ? { card: activeCard, portrait: activeCard.portrait } : undefined} onBack={() => setScreen(null)} />
     if (screen === 'houseRegistration') return <HouseRegistrationScreen onBack={() => setScreen(null)} imageSrcs={houseRegistrationImages[authenticatedAs]} />
-    if (screen === 'birthCertificate') return <BirthCertificateScreen onBack={() => setScreen(null)} imageSrc={birthCertificateImages[authenticatedAs]} keepOriginalDate={authenticatedAs === 'fourteenth'} />
+    if (screen === 'birthCertificate') return <BirthCertificateScreen onBack={() => setScreen(null)} imageSrc={birthCertificateImages[authenticatedAs]} />
     if (screen === 'scan') return <ScanScreen onBack={() => setScreen(null)} />
     if (screen === 'checkRequests') return <CheckRequestsScreen profileId={authenticatedAs} onBack={() => setScreen(null)} />
     if (screen === 'certify') return <CertifyScreen profileId={authenticatedAs} onBack={() => setScreen(null)} />

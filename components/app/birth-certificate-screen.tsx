@@ -6,7 +6,7 @@ import { BackButton } from './page-parts'
 import { useCardViewer } from './use-card-viewer'
 import { useDatedCertificateImage } from './use-dated-certificate-image'
 
-type Props = { onBack: () => void; imageSrc?: string; keepOriginalDate?: boolean }
+type Props = { onBack: () => void; imageSrc?: string }
 
 const DEFAULT_IMAGE_SRC = '/images/birth-certificate.svg'
 const IMAGE_WIDTH = 1234
@@ -14,8 +14,8 @@ const IMAGE_HEIGHT = 1748
 const RATIO = IMAGE_WIDTH / IMAGE_HEIGHT
 const ALT = 'แบบรับรองรายการทะเบียนคนเกิด (สูติบัตร)'
 
-export function BirthCertificateScreen({ onBack, imageSrc = DEFAULT_IMAGE_SRC, keepOriginalDate = false }: Props) {
-  const IMAGE_SRC = useDatedCertificateImage(imageSrc, keepOriginalDate)
+export function BirthCertificateScreen({ onBack, imageSrc = DEFAULT_IMAGE_SRC }: Props) {
+  const IMAGE_SRC = useDatedCertificateImage(imageSrc)
   const [isFullOpen, setIsFullOpen] = useState(false)
   const viewer = useCardViewer(RATIO, undefined, 0)
 
