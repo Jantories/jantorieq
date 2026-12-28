@@ -15,13 +15,13 @@ function Field({ label, value, align = 'left' }: { label: string; value: string;
 
 export function CardInfoScreen({ cardInfo: c, onBack }: Props) {
   return (
-    <main className="flex min-h-dvh flex-1 flex-col bg-white">
-      <header className="grid grid-cols-[3.5rem_1fr_3.5rem] items-center px-5 pb-2 pt-[max(env(safe-area-inset-top),1.5rem)]">
-        <BackButton onClick={onBack} />
-        <h1 className="text-center text-2xl font-bold text-brand">{c.title}</h1>
+    <main className="flex min-h-dvh flex-1 flex-col bg-brand">
+      <header className="grid grid-cols-[3.5rem_1fr_3.5rem] items-center px-5 pb-6 pt-[max(env(safe-area-inset-top),1.5rem)]">
+        <BackButton onClick={onBack} variant="dark" />
+        <h1 className="text-center text-2xl font-bold text-white">{c.title}</h1>
       </header>
 
-      <div className="flex-1 bg-white px-5 pb-28 pt-4">
+      <div className="flex-1 rounded-t-[2rem] bg-white px-5 pb-28 pt-8">
         <div className="text-center">
           <h2 className="text-xl font-medium text-brand">{c.photoTitle}</h2>
           <p className="text-base text-neutral-800">{c.photoSub}</p>
