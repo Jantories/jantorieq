@@ -244,7 +244,7 @@ export function AppShell() {
   }
 
   return (
-    <div className="min-h-dvh bg-canvas px-0 sm:px-3 sm:py-2">
+    <div className={`min-h-dvh px-0 sm:px-3 sm:py-2 ${screen === 'cardInfo' ? 'bg-white' : 'bg-canvas'}`}>
       <div
         onClickCapture={guardLockedClick}
         className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col overflow-clip rounded-none bg-white sm:min-h-[calc(100dvh-1rem)] sm:rounded-[2.75rem]"
