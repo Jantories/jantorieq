@@ -53,6 +53,7 @@ const houseRegistrationImages: Record<string, { info?: string; members?: string 
   eleventh: { info: '/images/house-info-eleventh.svg', members: '/images/house-members-eleventh.svg' },
   twelfth: { info: '/images/house-info-twelfth.svg', members: '/images/house-members-twelfth.svg' },
   thirteenth: { info: '/images/house-info-thirteenth.svg', members: '/images/house-members-thirteenth.svg' },
+  fourteenth: { info: '/images/house-info-fourteenth.svg', members: '/images/house-members-fourteenth.svg' },
 }
 
 type Screen = 'notifications' | 'cardInfo' | 'documentId' | 'houseRegistration' | 'birthCertificate' | 'scan' | 'checkRequests' | 'certify' | 'move' | 'announcement' | null
