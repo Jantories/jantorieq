@@ -20,7 +20,7 @@ export const profiles = {
   eleventh: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิระ เพ็ญกิตติ', avatar: '/images/alpha/portrait-eleventh.png' },
   twelfth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศรุต สุวรรณสุทธิ', avatar: '/images/alpha/portrait-twelfth.png' },
   thirteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ วัฑฒกร ยังวาณิช', avatar: '/images/alpha/portrait-thirteenth.jpg' },
-  fourteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ผู้ใช้ใหม่', avatar: '/images/card-photo.png' },
+  fourteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิลป์ชัย ชัยกิตติศิลป์', avatar: '/images/alpha/portrait-fourteenth.jpg' },
 } as const
 
 export const card = {
@@ -501,23 +501,26 @@ export const cardProfiles = {
       artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.6 },
     },
   },
-  // PIN 67676767. Placeholder identity; edit the fields below to set the real details.
+  // PIN 67676767. Identity fields match the supplied card HTML.
   fourteenth: {
     ...firstCard,
     ...liveCard,
-    portrait: '/images/card-photo.png',
-    number: '1 2345 67890 12 3',
-    fullNameTh: 'นาย ผู้ใช้ ใหม่',
-    firstNameEn: 'Mr. New',
-    lastNameEn: 'User',
-    birthTh: '1 ม.ค. 2540',
-    birthEn: '1 Jan. 1997',
-    address: 'ที่อยู่ กรุงเทพมหานคร',
-    issueTh: '1 ม.ค. 2567',
-    issueEn: '1 Jan. 2024',
-    expiryTh: '31 ธ.ค. 2575',
-    expiryEn: '31 Dec. 2032',
-    photoCode: '1000-00-00000000',
+    // The front is the supplied card HTML (/public/cards/fourteenth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/fourteenth/front.html?embed=1' as string | undefined,
+    portrait: '/images/alpha/portrait-fourteenth.jpg',
+    number: '1 1017 00497 44 5',
+    fullNameTh: 'นาย ศิลป์ชัย ชัยกิตติศิลป์',
+    firstNameEn: 'Mr. Silpchai',
+    lastNameEn: 'Jaikittisilpa',
+    birthTh: '11 พ.ย. 2549',
+    birthEn: '11 Nov. 2006',
+    address: 'ที่อยู่ 166/5 ซ.สุขุมวิท 49(กลาง) แขวงคลองตันเหนือ\nเขตวัฒนา กรุงเทพมหานคร',
+    issueTh: '2 ธ.ค. 2567',
+    issueEn: '2 Dec. 2024',
+    expiryTh: '10 พ.ย. 2576',
+    expiryEn: '10 Nov. 2033',
+    photoCode: '1039-02-12021028',
   },
 } as const
 
@@ -868,14 +871,14 @@ export const cardInfoProfiles = {
   },
   fourteenth: {
     ...firstCardInfo,
-    photo: '/images/card-photo.png',
-    number: '1-2345-67890-12-3',
-    nameTh: 'นาย ผู้ใช้ ใหม่',
-    nameEn: 'Mr. New  User',
-    address: 'กรุงเทพมหานคร',
-    birth: '1 ม.ค. 2540',
-    issue: '1 ม.ค. 2567',
-    expiry: '31 ธ.ค. 2575',
+    photo: '/images/alpha/portrait-fourteenth.jpg',
+    number: '1-1017-00497-44-5',
+    nameTh: 'นาย ศิลป์ชัย ชัยกิตติศิลป์',
+    nameEn: 'Mr. Silpchai  Jaikittisilpa',
+    address: '166/5 ซ.สุขุมวิท 49(กลาง) แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพมหานคร',
+    birth: '11 พ.ย. 2549',
+    issue: '2 ธ.ค. 2567',
+    expiry: '10 พ.ย. 2576',
   },
 } as const
 
