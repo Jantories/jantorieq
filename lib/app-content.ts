@@ -20,6 +20,7 @@ export const profiles = {
   eleventh: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิระ เพ็ญกิตติ', avatar: '/images/alpha/portrait-eleventh.png' },
   twelfth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศรุต สุวรรณสุทธิ', avatar: '/images/alpha/portrait-twelfth.png' },
   thirteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ วัฑฒกร ยังวาณิช', avatar: '/images/alpha/portrait-thirteenth.jpg' },
+  fourteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ผู้ใช้ใหม่', avatar: '/images/card-photo.png' },
 } as const
 
 export const card = {
@@ -500,6 +501,24 @@ export const cardProfiles = {
       artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.6 },
     },
   },
+  // PIN 67676767. Placeholder identity; edit the fields below to set the real details.
+  fourteenth: {
+    ...firstCard,
+    ...liveCard,
+    portrait: '/images/card-photo.png',
+    number: '1 2345 67890 12 3',
+    fullNameTh: 'นาย ผู้ใช้ ใหม่',
+    firstNameEn: 'Mr. New',
+    lastNameEn: 'User',
+    birthTh: '1 ม.ค. 2540',
+    birthEn: '1 Jan. 1997',
+    address: 'ที่อยู่ กรุงเทพมหานคร',
+    issueTh: '1 ม.ค. 2567',
+    issueEn: '1 Jan. 2024',
+    expiryTh: '31 ธ.ค. 2575',
+    expiryEn: '31 Dec. 2032',
+    photoCode: '1000-00-00000000',
+  },
 } as const
 
 export const sections = {
@@ -846,6 +865,17 @@ export const cardInfoProfiles = {
     birth: '11 ธ.ค. 2549',
     issue: '23 ส.ค. 2569',
     expiry: '10 ธ.ค. 2577',
+  },
+  fourteenth: {
+    ...firstCardInfo,
+    photo: '/images/card-photo.png',
+    number: '1-2345-67890-12-3',
+    nameTh: 'นาย ผู้ใช้ ใหม่',
+    nameEn: 'Mr. New  User',
+    address: 'กรุงเทพมหานคร',
+    birth: '1 ม.ค. 2540',
+    issue: '1 ม.ค. 2567',
+    expiry: '31 ธ.ค. 2575',
   },
 } as const
 
