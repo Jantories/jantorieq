@@ -19,7 +19,7 @@ export const profiles = {
   tenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิวกร สุสัมพันธ์ไพบูลย์', avatar: '/images/card-photo-siwakorn.png' },
   eleventh: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิระ เพ็ญกิตติ', avatar: '/images/alpha/portrait-eleventh.png' },
   twelfth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศรุต สุวรรณสุทธิ', avatar: '/images/alpha/portrait-twelfth.png' },
-  thirteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ชื่อ นามสกุล' },
+  thirteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ วัฑฒกร ยังวาณิช', avatar: '/images/alpha/portrait-thirteenth.jpg' },
 } as const
 
 export const card = {
@@ -825,11 +825,14 @@ export const cardInfoProfiles = {
   },
   thirteenth: {
     ...firstCardInfo,
-    number: '1-2345-67890-12-3',
-    nameTh: 'นาย ชื่อ นามสกุล',
-    nameEn: 'Mr. Firstname  Lastname',
-    address: '123/45 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพมหานคร',
-    birth: '11 ธ.ค. 2553',
+    photo: '/images/alpha/portrait-thirteenth.jpg',
+    number: '1-1041-00049-65-7',
+    nameTh: 'น.ส. วัฑฒกร ยังวาณิช',
+    nameEn: 'Miss Vathakorn  Youngvanich',
+    address: '302 ซ.สุขุมวิท 79(นิยม) แขวงพระโขนงเหนือ เขตวัฒนา กรุงเทพมหานคร',
+    birth: '11 ธ.ค. 2549',
+    issue: '23 ส.ค. 2569',
+    expiry: '10 ธ.ค. 2577',
   },
 } as const
 
