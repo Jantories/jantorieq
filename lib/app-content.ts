@@ -19,7 +19,7 @@ export const profiles = {
   tenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิวกร สุสัมพันธ์ไพบูลย์', avatar: '/images/card-photo-siwakorn.png' },
   eleventh: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิระ เพ็ญกิตติ', avatar: '/images/alpha/portrait-eleventh.png' },
   twelfth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศรุต สุวรรณสุทธิ', avatar: '/images/alpha/portrait-twelfth.png' },
-  thirteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ วัฑฒกร ยังวาณิช', avatar: '/images/alpha/portrait-thirteenth.jpg' },
+  thirteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ วัฑฒกร ยังวาณิช', avatar: '/images/alpha/portrait-thirteenth-cropped.jpg' },
 } as const
 
 export const card = {
@@ -473,7 +473,7 @@ export const cardProfiles = {
     // The front is the supplied card HTML (/public/cards/thirteenth/front.html), shown as-is.
     htmlFront: true as boolean,
     htmlFrontSrc: '/cards/thirteenth/front.html?embed=1' as string | undefined,
-    portrait: '/images/alpha/portrait-thirteenth.jpg',
+    portrait: '/images/alpha/portrait-thirteenth-cropped.jpg',
     number: '1 1041 00049 65 7',
     fullNameTh: 'น.ส. วัฑฒกร ยังวาณิช',
     firstNameEn: 'Miss Vathakorn',
@@ -825,7 +825,7 @@ export const cardInfoProfiles = {
   },
   thirteenth: {
     ...firstCardInfo,
-    photo: '/images/alpha/portrait-thirteenth.jpg',
+    photo: '/images/alpha/portrait-thirteenth-cropped.jpg',
     number: '1-1041-00049-65-7',
     nameTh: 'น.ส. วัฑฒกร ยังวาณิช',
     nameEn: 'Miss Vathakorn  Youngvanich',
