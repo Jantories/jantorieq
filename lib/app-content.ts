@@ -19,6 +19,7 @@ export const profiles = {
   tenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิวกร สุสัมพันธ์ไพบูลย์', avatar: '/images/card-photo-siwakorn.png' },
   eleventh: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศิระ เพ็ญกิตติ', avatar: '/images/alpha/portrait-eleventh.png' },
   twelfth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ศรุต สุวรรณสุทธิ', avatar: '/images/alpha/portrait-twelfth.png' },
+  thirteenth: { greeting: 'สวัสดี', status: 'ONLINE', name: 'คุณ ชื่อ นามสกุล' },
 } as const
 
 export const card = {
@@ -465,6 +466,20 @@ export const cardProfiles = {
       artboard: { x: 410, y: 341, size: 56, textLength: 237, stroke: 1.5 },
     },
   },
+  // PIN 11122010. New profile with placeholder identity; edit the fields below.
+  thirteenth: {
+    ...firstCard,
+    ...liveCard,
+    htmlFront: false as boolean,
+    htmlFrontSrc: undefined as string | undefined,
+    number: '1 2345 67890 12 3',
+    fullNameTh: 'นาย ชื่อ นามสกุล',
+    firstNameEn: 'Mr. Firstname',
+    lastNameEn: 'Lastname',
+    birthTh: '11 ธ.ค. 2553',
+    birthEn: '11 Dec. 2010',
+    address: 'ที่อยู่ 123/45 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง\nกรุงเทพมหานคร',
+  },
 } as const
 
 export const sections = {
@@ -800,6 +815,14 @@ export const cardInfoProfiles = {
     birth: '18 มี.ค. 2549',
     issue: '22 มิ.ย. 2567',
     expiry: '17 มี.ค. 2576',
+  },
+  thirteenth: {
+    ...firstCardInfo,
+    number: '1-2345-67890-12-3',
+    nameTh: 'นาย ชื่อ นามสกุล',
+    nameEn: 'Mr. Firstname  Lastname',
+    address: '123/45 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพมหานคร',
+    birth: '11 ธ.ค. 2553',
   },
 } as const
 
