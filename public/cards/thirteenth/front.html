@@ -369,6 +369,31 @@ document.documentElement.classList.toggle('embed', new URLSearchParams(location.
     sim[axis]=Math.max(-90, Math.min(90, sim[axis]+deg));
   }
   function release(){ simHeld=false; }
+  // ลากนิ้ว/เมาส์บนตัวบัตร = เอียงบัตรจำลอง (ลายน้ำเปลี่ยนสีตามมือ) · ปล่อย = ค่อย ๆ กลับ
+  (function(){
+    var DRAG_DEG=0.4, pid=null, px=0, py=0;
+    card.style.touchAction='none';
+    card.style.cursor='grab';
+    card.addEventListener('pointerdown', function(e){
+      if(e.button!==0 || pid!==null) return;
+      if(e.target.closest && e.target.closest('.card-field,[class*="ed-"],button,input,select,textarea,a')) return;
+      pid=e.pointerId; px=e.clientX; py=e.clientY;
+      try{ card.setPointerCapture(pid); }catch(err){}
+      card.style.cursor='grabbing';
+      simHeld=true;
+    });
+    card.addEventListener('pointermove', function(e){
+      if(e.pointerId!==pid) return;
+      spin('y', (e.clientX-px)*DRAG_DEG);
+      spin('x', (e.clientY-py)*DRAG_DEG);
+      px=e.clientX; py=e.clientY;
+    });
+    function end(e){
+      if(e.pointerId!==pid) return;
+      pid=null; card.style.cursor='grab'; release();
+    }
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ card.addEventListener(t, end); });
+  })();
   // iPhone/iPad: ต้องให้ผู้ใช้แตะอนุญาตก่อน (และต้องเปิดผ่าน https)
   var permBtn=null, asking=false;
   var PERM=typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function' ? DeviceOrientationEvent : null;
