@@ -99,7 +99,7 @@ document.documentElement.classList.toggle('embed', new URLSearchParams(location.
 </style>
 </head>
 <body>
-<div class="frame"><div class="card" data-holo-on="1" data-holo-strength="100" data-holo-speed="15" data-holo-angle="0" data-holo-dir="random" data-holo-color="1.1" data-holo-band="0.85" data-holo-band-at="12" data-holo-band-fade="1" data-holo-band-color="#fffade" style="--ha: 1.000;" data-holo-tilt="1" data-holo-axis-a="y" data-holo-invert-a="0" data-holo-axis-b="x" data-holo-invert-b="0" data-holo-tilt-sens="1.5">
+<div class="frame"><div class="card" data-holo-on="1" data-holo-strength="100" data-holo-speed="15" data-holo-angle="0" data-holo-dir="random" data-holo-color="0.81" data-holo-band="0" data-holo-band-at="12" data-holo-band-fade="2.25" data-holo-band-color="#fefcdd" style="--ha: 1.000;" data-holo-tilt="1" data-holo-axis-a="y" data-holo-invert-a="0" data-holo-axis-b="x" data-holo-invert-b="0" data-holo-tilt-sens="1.5">
 <div class="card-base-layer" aria-hidden="true"></div>
 <svg class="card-overlay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 500" preserveAspectRatio="none" aria-label="ตัวอย่างบัตร">
       <defs id="text-weight-filters"></defs>
@@ -357,7 +357,7 @@ document.documentElement.classList.toggle('embed', new URLSearchParams(location.
   // ช่วงเปลี่ยนทิศ ผสมทิศเก่า (s0) กับทิศใหม่ (s1) ด้วยน้ำหนัก w ทีละจุดสี (แกนเดียวกัน จุดตรงกันพอดี)
   function gradient(sec, shape, a, s0, s1, w){
     var L=720*Math.abs(Math.sin(a*RAD))+shape.h*Math.abs(Math.cos(a*RAD));
-    var span=L*RATE, n=Math.max(9, Math.ceil(span*9)+1), al=Math.min(1, A0*amp), out=[], i, f, x, c, c1, k;
+    var span=L*RATE, n=Math.max(9, Math.ceil(span*22)+1), al=Math.min(1, A0*amp), out=[], i, f, x, c, c1, k;
     for(i=0;i<n;i++){
       f=i/(n-1); x=(f-0.5)*span;
       c=lineColor(phaseAt(sec+OFF-s0*x));

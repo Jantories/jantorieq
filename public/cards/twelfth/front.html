@@ -535,7 +535,7 @@ document.documentElement.classList.toggle('embed', new URLSearchParams(location.
   // ช่วงเปลี่ยนทิศ ผสมทิศเก่า (s0) กับทิศใหม่ (s1) ด้วยน้ำหนัก w ทีละจุดสี (แกนเดียวกัน จุดตรงกันพอดี)
   function gradient(sec, shape, a, s0, s1, w){
     var L=720*Math.abs(Math.sin(a*RAD))+shape.h*Math.abs(Math.cos(a*RAD));
-    var span=L*RATE, n=Math.max(9, Math.ceil(span*9)+1), al=Math.min(1, A0*amp), out=[], i, f, x, c, c1, k;
+    var span=L*RATE, n=Math.max(9, Math.ceil(span*22)+1), al=Math.min(1, A0*amp), out=[], i, f, x, c, c1, k;
     for(i=0;i<n;i++){
       f=i/(n-1); x=(f-0.5)*span;
       c=lineColor(phaseAt(sec+OFF-s0*x));
