@@ -261,6 +261,23 @@
     html.ed-open #ed-toast{ left:50%; bottom:calc(54vh + 12px); }
   }
 </style>
+<script>
+  document.documentElement.classList.toggle('embed', new URLSearchParams(location.search).get('embed') === '1');
+</script>
+<style>
+  html.embed, html.embed body { overflow: hidden; }
+  html.embed body { display: block; background: transparent; padding: 0 !important; }
+  html.embed .frame {
+    position: absolute;
+    width: calc(100% / .99) !important;
+    height: calc(100% / .984);
+    left: -.505%;
+    top: -1.016%;
+    aspect-ratio: auto;
+    filter: none;
+  }
+  html.embed #ed-fab, html.embed #ed-panel, html.embed #ed-toast { display: none !important; }
+</style>
 </head>
 <body>
 <div class="frame" style="width: 900px;"><div class="card" data-holo-on="1" data-holo-strength="100" data-holo-speed="15" data-holo-angle="0" data-holo-dir="random" data-holo-color="0.81" data-holo-band="0" data-holo-band-at="12" data-holo-band-fade="2.25" data-holo-band-color="#fefcdd" style="--ha: 1.000;" data-holo-tilt="1" data-holo-axis-a="y" data-holo-invert-a="0" data-holo-axis-b="x" data-holo-invert-b="0" data-holo-tilt-sens="1.5">
