@@ -553,7 +553,7 @@ document.documentElement.classList.toggle('embed', new URLSearchParams(location.
     if(m==='rtl') return -1;
     if(c<0) c=0;   // เปิดหน้ามา รอบแรกไม่ต้องเฟดจากทิศก่อนหน้า
     var key=c+':'+i;
-    if(!(key in dirs)) dirs[key]=Math.random()<0.5 ? 1 : -1;
+    if(!(key in dirs)){ var rx=Math.sin((c+1)*127.1+(i+1)*311.7)*43758.5453; dirs[key]=(rx-Math.floor(rx))<0.5 ? 1 : -1; }   // สุ่มแบบกำหนดค่าตายตัว ทุกบัตรได้ทิศ/สีเหมือนกัน
     return dirs[key];
   }
   function smooth(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }
