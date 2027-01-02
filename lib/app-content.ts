@@ -160,6 +160,9 @@ export const cardProfiles = {
   second: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/second/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/second/front.html?embed=1' as string | undefined,
     portrait: '/images/alpha/portrait-second.png',
     number: '1 1014 02398 10 4',
     fullNameTh: 'นาย ภัทรชนน รัตธนภาส',
@@ -182,6 +185,9 @@ export const cardProfiles = {
   third: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/third/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/third/front.html?embed=1' as string | undefined,
     portrait: '/images/alpha/portrait-third.png',
     number: '1 1008 01640 48 0',
     fullNameTh: 'นาย ธรรมเชษฐ์ เชาว์วิศวชัย',
@@ -204,6 +210,9 @@ export const cardProfiles = {
   fourth: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/fourth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/fourth/front.html?embed=1' as string | undefined,
     portrait: '/images/alpha/portrait-fourth.png',
     number: '1 1034 00183 78 1',
     fullNameTh: 'นาย คุณธรรม พิพัฒน์ธรรมคุณ',
@@ -229,6 +238,9 @@ export const cardProfiles = {
   fifth: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/fifth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/fifth/front.html?embed=1' as string | undefined,
     portrait: '/images/alpha/portrait-fifth.png',
     number: '1 3099 03616 07 0',
     fullNameTh: 'นาย ธนันท์รัฐ วัฒนสินศักดิ์',
@@ -254,6 +266,9 @@ export const cardProfiles = {
   sixth: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/sixth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/sixth/front.html?embed=1' as string | undefined,
     portrait: '/images/alpha/portrait-sixth.png',
     number: '1 1020 03992 77 1',
     fullNameTh: 'น.ส. ธนวรรณ รักมั่งคั่งทวี',
@@ -284,6 +299,9 @@ export const cardProfiles = {
   seventh: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/seventh/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/seventh/front.html?embed=1' as string | undefined,
     portrait: '/images/alpha/portrait-seventh.png',
     fieldOverrides: {
       'address-2': { x: 93.4, y: 378.4 },
@@ -306,6 +324,9 @@ export const cardProfiles = {
   eighth: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/eighth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/eighth/front.html?embed=1' as string | undefined,
     portrait: '/images/alpha/portrait-eighth.png',
     cardFont: 'eighth' as const,
     fieldOverrides: {
@@ -380,6 +401,9 @@ export const cardProfiles = {
   tenth: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/tenth/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/tenth/front.html?embed=1' as string | undefined,
     portrait: '/images/alpha/portrait-tenth.png',
     cardFont: 'card' as const,
     number: '2 1203 01029 97 6',
@@ -406,6 +430,9 @@ export const cardProfiles = {
   eleventh: {
     ...firstCard,
     ...liveCard,
+    // The front is the supplied card HTML (/public/cards/eleventh/front.html), shown as-is.
+    htmlFront: true as boolean,
+    htmlFrontSrc: '/cards/eleventh/front.html?embed=1' as string | undefined,
     portrait: '/images/alpha/portrait-eleventh.png',
     number: '1 1039 00256 73 7',
     fullNameTh: 'นาย ศิระ เพ็ญกิตติ',
